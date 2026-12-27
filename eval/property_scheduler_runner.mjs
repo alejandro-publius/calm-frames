@@ -313,6 +313,7 @@ function verify(job) {
   const verdict = verifyFlashMap(job.text, {
     publicKeyBase64: job.publicKeyBase64,
     expectedSha256: job.expectedSha256,
+    expectedProfile: job.expectedProfile,
     nowMs: job.nowMs ?? 0,
     maxAgeMs: job.maxAgeMs,
   });

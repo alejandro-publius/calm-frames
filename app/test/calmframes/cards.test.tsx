@@ -100,7 +100,7 @@ describe('cardAt', () => {
   });
 
   it('says the title is not checked yet when the map did not verify', () => {
-    for (const rejection of ['missing', 'stale', 'unsigned', 'unparseable', 'wrong-file'] as const) {
+    for (const rejection of ['missing', 'stale', 'unsigned', 'unparseable', 'wrong-file', 'wrong-profile'] as const) {
       const card = cardAt(intervals, 22_000, { rejection });
       expect(card.kind).toBe('unverified');
       expect(card.title).toBe('This video is unavailable');
