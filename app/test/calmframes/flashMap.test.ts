@@ -311,6 +311,7 @@ describe('verifyFlashMap', () => {
       'unknown-key',
       'bad-signature',
       'wrong-file',
+      'wrong-profile',
       'wrong-version',
       'unparseable',
     ] as const) {

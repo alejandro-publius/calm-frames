@@ -56,6 +56,7 @@ KNOWN_REJECTIONS = {
     "unknown-key",
     "bad-signature",
     "wrong-file",
+    "wrong-profile",
     "stale",
 }
 
@@ -82,18 +83,23 @@ def public_key_pem(tmp_path: Path) -> Path:
 # --------------------------------------------------------------------- the app's reader
 
 
+def app_verdict(runner, text: str, expected_profile: str | None = None) -> dict:
+    job = {
+        "job": "verify",
+        "text": text,
+        "publicKeyBase64": PUBLIC_KEY,
+        "expectedSha256": SOURCE_SHA256,
+        "nowMs": NOW_MS,
+        "options": {},
+    }
+    if expected_profile is not None:
+        job["expectedProfile"] = expected_profile
+    return runner.call(job)
+
+
 def check_app(runner, case: dict) -> dict:
     """One case through app/src/calmframes/flashMap.ts, compiled and run for real."""
-    answer = runner.call(
-        {
-            "job": "verify",
-            "text": case_text(case),
-            "publicKeyBase64": PUBLIC_KEY,
-            "expectedSha256": SOURCE_SHA256,
-            "nowMs": NOW_MS,
-            "options": {},
-        }
-    )
+    answer = app_verdict(runner, case_text(case))
     record = {"case": case["name"], "reader": "app"}
     if not answer.get("ok"):
         record["finding"] = f"the reader threw rather than answering: {answer.get('error')}"
@@ -246,6 +252,27 @@ def test_the_pipeline_loader_fails_closed(case, tmp_path):
 def test_the_app_fails_closed(scheduler, case):
     record = check_app(scheduler, case)
     assert "finding" not in record, record["finding"]
+    if case["name"] == "profile_missing":
+        assert record["verdict"] == "rejected", record
+        assert record["reason"] == "wrong-profile", record
+
+
+@pytest.mark.parametrize("profile,other", [("wcag", "broadcast"), ("broadcast", "wcag")])
+def test_app_checks_the_profile_on_each_request(scheduler, profile, other):
+    """Changing the requested slot must matter even for previously authenticated text."""
+    document = fuzz_maps.base_map()
+    document["profile"]["name"] = profile
+    text = fuzz_maps.render(fuzz_maps.sign(document))
+
+    matching = app_verdict(scheduler, text, profile)
+    assert matching["ok"] and matching["verdict"] == "accepted", matching
+    assert matching["profileName"] == profile
+    assert matching["scheduleError"] is None, matching
+    assert matching["segmentCount"] == 1 and matching["missed"] == [], matching
+
+    mismatched = app_verdict(scheduler, text, other)
+    assert mismatched["ok"] and mismatched["verdict"] == "rejected", mismatched
+    assert mismatched["reason"] == "wrong-profile", mismatched
 
 
 def test_the_corpus_is_what_the_generator_makes(tmp_path):
@@ -274,16 +301,7 @@ def test_a_good_map_is_still_accepted(scheduler, tmp_path):
     path = tmp_path / "good.flashmap.json"
     path.write_text(text, encoding="utf-8")
 
-    answer = scheduler.call(
-        {
-            "job": "verify",
-            "text": text,
-            "publicKeyBase64": PUBLIC_KEY,
-            "expectedSha256": SOURCE_SHA256,
-            "nowMs": NOW_MS,
-            "options": {},
-        }
-    )
+    answer = app_verdict(scheduler, text)
     assert answer["ok"], answer.get("error")
     assert answer["verdict"] == "accepted", answer
     assert answer["segmentCount"] == 1

@@ -216,6 +216,12 @@ class FlashMapDoc:
     def is_signed(self) -> bool:
         return bool(self.signature)
 
+    def has_app_profile(self, expected: str) -> bool:
+        """The player reads only profile.name. Older aliases remain readable in archives."""
+        profile = self.raw.get("profile")
+        return (isinstance(profile, dict) and profile.get("name") == expected
+                and self.profile == expected)
+
     def to_dict(self) -> dict:
         return {
             "version": self.version,
@@ -456,7 +462,7 @@ class FlashmapAdapter:
                 f"{EXIT_NOTHING_FLAGGED} means nothing was over the thresholds "
                 f"and exit {EXIT_SOMETHING_FLAGGED} means something was."
             )
-        if doc.profile and doc.profile != preset.profile:
+        if doc.profile != preset.profile:
             raise FlashmapFailed(
                 f"map at {out_path} says profile {doc.profile!r}, preset "
                 f"{profile!r} asked for {preset.profile!r}"

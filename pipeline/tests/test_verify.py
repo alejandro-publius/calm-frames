@@ -19,7 +19,7 @@ from pipeline.catalog import STATUS_FAILED, kid_mode_titles, read_entry
 from pipeline.flashmap_adapter import FlashmapAdapter, parse_map
 from pipeline.hideplan import CoverInterval
 from pipeline.ingest import IngestOptions, ingest_title
-from pipeline.render import still_is_flat
+from pipeline.render import make_neutral_still, still_is_flat
 from pipeline.verify import (
     OUTCOME_COVER_PROVEN_DRAWN,
     OUTCOME_FAILED,
@@ -120,6 +120,17 @@ def check_named(report, name):
 
 
 class TestAGoodTitlePasses:
+    def test_legacy_recipe_still_reads_a_signed_profile_string(self, built, keypair):
+        from pipeline.registry import load_private_key, sign_document, write_registry
+
+        private, _ = keypair
+        path = built["layout"].map_path("wcag")
+        document = json.loads(path.read_text())
+        document["profile"] = "wcag"
+        write_registry(sign_document(document, load_private_key(private)), path)
+        report = run_verify(built, playback_compatible=False)
+        assert report.passed, failed_names(report)
+
     def test_nothing_broken_means_it_passes(self, built, monkeypatch):
         from pipeline.packaged_library import _check_report_privacy
 
@@ -179,6 +190,21 @@ class TestARenditionWithAViolation:
 
 
 class TestATamperedMap:
+    @pytest.mark.parametrize("profile", ["broadcast", None])
+    def test_even_a_valid_signature_cannot_replace_the_requested_profile(self, built, keypair, profile):
+        from pipeline.registry import load_private_key, sign_document, write_registry
+
+        private, _ = keypair
+        path = built["layout"].map_path("wcag")
+        data = json.loads(path.read_text())
+        data["profile"]["name"] = profile
+        write_registry(sign_document(data, load_private_key(private)), path)
+        report = run_verify(built)
+        assert check_named(report, "map_signature:wcag").passed
+        assert check_named(report, "map_hash:wcag").passed
+        assert "map_profile:wcag" in failed_names(report)
+        assert not report.passed
+
     def test_removing_a_flagged_span_from_a_signed_map_is_caught(self, built):
         layout = built["layout"]
         data = json.loads(layout.map_path("wcag").read_text())
@@ -807,6 +833,25 @@ class TestATitleThatFlashesEndToEnd:
         check = [c for c in report.checks if c.name == "cover_still_calm"][0]
         assert check.passed
         assert check.data["still_from"] == "neutral-card"
+
+    @pytest.mark.parametrize("change", ["other_grey", "smaller", "declaration", "source_time"])
+    def test_one_flat_colour_is_insufficient_for_a_neutral_cover(self, flagged_throughout, change):
+        layout = flagged_throughout["layout"]
+        manifest = json.loads(layout.still_manifest_path.read_text())
+        if change == "other_grey":
+            # Same shape, different pixels. Keep the original manifest.
+            make_neutral_still(layout.still_path, width=320, height=180, rgb=(80, 80, 80))
+        elif change == "smaller":
+            make_neutral_still(layout.still_path, width=64, height=48)
+        elif change == "declaration":
+            manifest["neutral_rgb"] = [80, 80, 80]
+        else:
+            manifest["time_ms"] = 1000
+        layout.still_manifest_path.write_text(json.dumps(manifest))
+        assert still_is_flat(layout.still_path)[0]  # Every substitute passes the old check.
+        report = run_verify(flagged_throughout)
+        assert not report.passed
+        assert "cover_still_calm" in failed_names(report)
 
 
 class TestACoverStillThatCannotBeChecked:

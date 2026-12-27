@@ -41,6 +41,7 @@ export type MapRejection =
   | 'unknown-key'
   | 'bad-signature'
   | 'wrong-file'
+  | 'wrong-profile'
   | 'stale';
 
 export interface FlashMapSource {
@@ -87,6 +88,8 @@ export interface VerifyMapOptions {
    * about this one.
    */
   expectedSha256: string;
+  /** Match the signed profile to this slot. Omit only for standalone inspection. */
+  expectedProfile?: string;
   /** Milliseconds since the epoch, for the staleness check. */
   nowMs: number;
   /** A map made longer ago than this is treated as unchecked. */
@@ -333,6 +336,19 @@ export function verifyFlashMap(
   }
 
   const profile = asRecord(plain.profile);
+  const profileName = profile ? asString(profile.name) : null;
+  // A source can have multiple authentic maps with different findings.
+  // Recheck the requested slot even when authentication came from the cache.
+  if (
+    (profileName !== 'wcag' && profileName !== 'broadcast') ||
+    (options.expectedProfile !== undefined &&
+      profileName !== options.expectedProfile)
+  ) {
+    return reject(
+      'wrong-profile',
+      'the map needs a supported analysis profile matching the request',
+    );
+  }
   const summary = asRecord(plain.summary);
   const picture = asRecord(plain.picture);
   const pictureWidth = picture ? asNumber(picture.width) : null;
@@ -348,7 +364,7 @@ export function verifyFlashMap(
         sha256: sha256.toLowerCase(),
         durationMs,
       },
-      profileName: (profile ? asString(profile.name) : null) ?? 'unknown',
+      profileName,
       hiddenMs: (summary ? asNumber(summary.hidden_ms) : null) ?? 0,
       createdUtcMs,
       keyId,
@@ -383,6 +399,8 @@ export function rejectionMessage(reason: MapRejection): string {
       return 'The check for flashing appears to have changed. The picture stays hidden.';
     case 'wrong-file':
       return 'The check for flashing belongs to a different version of this video. The picture stays hidden.';
+    case 'wrong-profile':
+      return 'This video needs a check for the selected viewing settings. The picture stays hidden.';
     case 'wrong-version':
       return 'This video needs a newer version of Calm Frames. The picture stays hidden.';
     case 'unparseable':

@@ -420,6 +420,7 @@ export async function lookupMap(options: LookupOptions): Promise<LookupVerdict> 
   const mapVerdict = verifyFlashMap(mapText, {
     publicKeyBase64: options.publicKeyBase64,
     expectedSha256: options.expectedSha256,
+    expectedProfile: profile,
     nowMs: options.nowMs,
     maxAgeMs: options.maxMapAgeMs,
   });

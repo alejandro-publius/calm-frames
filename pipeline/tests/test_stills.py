@@ -16,6 +16,7 @@ import pytest
 
 from pipeline import PipelineError, ffmpegtool
 from pipeline.flashmap_adapter import tail_to_hold_ms
+from pipeline.hashing import sha256_file
 from pipeline.probe import probe_video
 from pipeline.render import (
     extract_jpeg,
@@ -92,17 +93,20 @@ class TestTheNeutralCoverCard:
         assert flat, detail
         assert detail["spreads"] == {"Y": 0.0, "U": 0.0, "V": 0.0}
 
-    def test_a_frame_of_a_film_is_not_one_flat_colour(self, tmp_path):
-        """What the check is really asking is whether the cover shows any picture at all.
-
-        The Theora fixture is no use here: every one of its frames is a single colour by
-        construction, which is the same answer a card gives and the right answer for it.
-        """
+    def test_the_calm_gradient_repeats_the_same_nonflat_frame(self, tmp_path):
+        """A film can contain flat frames. The gradient used for the card swap must differ."""
         clip = make_calm_clip(tmp_path / "clip.mp4", seconds=2.0)
         out = tmp_path / "frame.png"
         extract_still(clip, time_s=1.0, out_path=out, width=64, height=48)
         flat, detail = still_is_flat(out)
         assert not flat, detail
+
+        # The tamper test needs the same non-flat frame every time. Compare two
+        # independent builds on this host without pinning a particular FFmpeg version.
+        repeat = make_calm_clip(tmp_path / "repeat.mp4", seconds=2.0)
+        again = tmp_path / "repeat.png"
+        extract_still(repeat, time_s=1.0, out_path=again, width=64, height=48)
+        assert sha256_file(again) == sha256_file(out)
 
     def test_statistics_that_did_not_come_back_are_not_proof_of_anything(
         self, tmp_path, monkeypatch

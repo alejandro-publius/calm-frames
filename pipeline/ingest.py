@@ -58,7 +58,7 @@ from .catalog import (
 )
 from .durable import atomic_write_bytes, exclusive_lock, sync_files
 from .ffmpegtool import require_tools
-from .flashmap_adapter import FlashmapAdapter, iter_presets, tail_to_hold_ms
+from .flashmap_adapter import PRESET_SPECS, FlashmapAdapter, iter_presets, tail_to_hold_ms
 from .hashing import fingerprint, sha256_file
 from .hideplan import (
     APP_PLAYBACK_MAPS,
@@ -408,21 +408,24 @@ def _prepare(
     series = LumaSeries.from_dict(json.loads(layout.luma_path.read_text()))
 
     # 5. The cover still, one calm frame reused by every preset.
-    def do_still() -> dict:
-        # A title that flashes end to end has no frame that may be shown, so the cover is a
-        # flat neutral card instead. That is not a quiet refusal: the manifest and the catalog
-        # entry both say the cover is a card and not a frame of the film, and verify measures
-        # the card rather than believing it.
-        try:
-            time_ms: float | None = choose_cover_still_time(
-                union, duration_ms, margin_ms=options.calm_margin_ms, series=series
-            )
-        except PipelineError:
-            time_ms = None
+    still_inputs = {
+        "union": [(i.start_ms, i.end_ms) for i in union],
+        "calm_margin_ms": options.calm_margin_ms,
+    }
+    try:
+        time_ms: float | None = choose_cover_still_time(
+            union, duration_ms, margin_ms=options.calm_margin_ms, series=series
+        )
+    except PipelineError:
+        time_ms = None
+        # A new card colour must also rebuild the renditions that use the
+        # card. Sampled covers keep their original cache identity.
+        still_inputs["neutral_card_rgb"] = list(NEUTRAL_STILL_RGB)
 
+    def do_still() -> dict:
         if time_ms is None:
             make_neutral_still(
-                layout.still_path, width=probe.width, height=probe.height
+                layout.still_path, width=probe.width, height=probe.height, rgb=NEUTRAL_STILL_RGB
             )
             manifest = {
                 "time_ms": None,
@@ -453,10 +456,7 @@ def _prepare(
 
     steps.run(
         "still",
-        {
-            "union": [(i.start_ms, i.end_ms) for i in union],
-            "calm_margin_ms": options.calm_margin_ms,
-        },
+        still_inputs,
         [layout.still_path, layout.still_manifest_path],
         do_still,
         depends_on=["luma", *[f"plan:{p}" for p in presets]],
@@ -786,6 +786,8 @@ def _prepare(
         # Re-run verification once for historical path-bearing reports without
         # invalidating signed maps, renders or any other preparation step.
         "report_representation": "portable-media-id-v1",
+        # Recheck earlier verdicts against the requested analysis profiles.
+        "analysis_profiles": {name: PRESET_SPECS[name].profile for name in presets},
         "presets": presets,
         "pub": options.pub,
         "public_key_bytes": sha256_file(options.pub) if options.pub and Path(options.pub).is_file() else None,
@@ -797,6 +799,12 @@ def _prepare(
             for preset in presets if scene_holds_enabled and options.key
         },
     }
+    if options.playback_compatible:
+        # Recheck earlier app verdicts that accepted legacy profile aliases.
+        verify_payload["app_profile_field"] = "profile.name"
+    if entry.notes["cover_still_from"] == STILL_FROM_NEUTRAL_CARD:
+        # Only fallback covers depend on this configured colour.
+        verify_payload["neutral_card_rgb"] = list(NEUTRAL_STILL_RGB)
     parents = {
         name: steps.identities[name]
         for name in steps.identities

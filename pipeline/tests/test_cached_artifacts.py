@@ -87,18 +87,22 @@ def test_unchanged_checked_outputs_preserve_a_work_free_restart(cached_title, ff
 
 
 @needs_ffmpeg
-def test_historical_report_cache_regenerates_only_verification(tmp_path, analyzer, keypair, monkeypatch):
+@pytest.mark.parametrize("old_key", ["report_representation", "analysis_profiles", "app_profile_field"])
+def test_historical_report_cache_regenerates_only_verification(
+    tmp_path, analyzer, keypair, monkeypatch, old_key
+):
     from pipeline import ingest
     from pipeline.hashing import sha256_file
 
     private, public = keypair
     source = make_calm_clip(tmp_path / "calm.mp4", seconds=2)
     options = IngestOptions(presets=["wcag"], key=str(private), pub=str(public),
+                            playback_compatible=old_key == "app_profile_field",
                             x264_preset="ultrafast", poster_count=1, bif_interval_ms=3000)
     fingerprint, verify = ingest.fingerprint, ingest.verify_title
     def historical_fingerprint(value):
         if isinstance(value, dict) and value.get("step") == "verify":
-            value = {**value, "in": {k: v for k, v in value["in"].items() if k != "report_representation"}}
+            value = {**value, "in": {k: v for k, v in value["in"].items() if k != old_key}}
         return fingerprint(value)
     def historical_verify(*args, **kwargs):
         report = verify(*args, **kwargs)
@@ -115,3 +119,59 @@ def test_historical_report_cache_regenerates_only_verification(tmp_path, analyze
     assert fresh.publishable and fresh.steps_run == ["verify"]
     assert fresh.verify_report["source_path"] == f"sha256:{fresh.sha256}"
     assert [sha256_file(path) for path in paths] == before
+
+
+@needs_ffmpeg
+def test_previously_flat_only_card_is_checked_again_once(tmp_path, analyzer, keypair, monkeypatch):
+    from pipeline import ingest
+
+    private, public = keypair
+    source = make_calm_clip(tmp_path / "card.mp4", seconds=4)
+    analyzer.flag("card.mp4", segments_all=[[0, 4000, "general"]])
+    options = IngestOptions(presets=["wcag"], key=str(private), pub=str(public),
+                            x264_preset="ultrafast", poster_count=1, bif_interval_ms=2000)
+    fingerprint = ingest.fingerprint
+
+    def earlier_policy(value):
+        if isinstance(value, dict) and value.get("step") == "verify":
+            inputs = dict(value["in"])
+            inputs.pop("neutral_card_rgb", None)
+            value = {**value, "in": inputs}
+        return fingerprint(value)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(ingest, "fingerprint", earlier_policy)
+        old = ingest_title(source, tmp_path / "work", options)
+    assert old.publishable
+    assert json.loads(old.layout.still_manifest_path.read_text())["from"] == "neutral-card"
+    fresh = ingest_title(source, old.layout.workdir, options)
+    assert fresh.publishable and fresh.steps_run == ["verify"]
+    again = ingest_title(source, old.layout.workdir, options)
+    assert again.publishable and again.steps_run == []
+
+
+@needs_ffmpeg
+def test_changing_the_configured_card_rebuilds_the_cover_and_rendition(
+    tmp_path, analyzer, keypair, monkeypatch
+):
+    from pipeline import ingest, verify
+
+    private, public = keypair
+    source = make_calm_clip(tmp_path / "card.mp4", seconds=4)
+    analyzer.flag("card.mp4", segments_all=[[0, 4000, "general"]])
+    options = IngestOptions(presets=["wcag"], key=str(private), pub=str(public),
+                            x264_preset="ultrafast", poster_count=1, bif_interval_ms=2000)
+    original = ingest_title(source, tmp_path / "work", options)
+    assert original.publishable
+    previous = original.layout.still_path.read_bytes()
+    new_grey = (48, 48, 48)
+    monkeypatch.setattr(ingest, "NEUTRAL_STILL_RGB", new_grey)
+    monkeypatch.setattr(verify, "NEUTRAL_STILL_RGB", new_grey)
+    updated = ingest_title(source, original.layout.workdir, options)
+    assert "still" in updated.steps_run and "rendition:wcag" in updated.steps_run
+    assert "analyze:wcag" in updated.steps_skipped
+    assert updated.publishable and updated.layout.still_path.read_bytes() != previous
+    manifest = json.loads(updated.layout.still_manifest_path.read_text())
+    assert manifest["neutral_rgb"] == list(new_grey)
+    again = ingest_title(source, original.layout.workdir, options)
+    assert again.publishable and again.steps_run == []

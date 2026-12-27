@@ -413,7 +413,7 @@ def build_app_playback_plan(maps: dict, *, source_sha256: str,
     for profile in required:
         document = maps.get(profile)
         if (document is None or document.source_sha256 != source_sha256
-                or document.profile != profile):
+                or not document.has_app_profile(profile)):
             raise PipelineError("The app playback recipe needs every required source-bound profile map.")
         segments.extend(document.segments)
     guard, minimum = APP_PLAYBACK_TIMING[preset]

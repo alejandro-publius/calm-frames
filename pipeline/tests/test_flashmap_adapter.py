@@ -245,12 +245,13 @@ class TestAdapterCommandLine:
         assert written["profile"]["room"]["tv_diagonal_in"] == spec.diag_in
         assert doc.preset == "extra-cautious"
 
-    def test_a_map_for_the_wrong_rule_set_is_refused(self, analyzer, tmp_path):
+    @pytest.mark.parametrize("profile", ["broadcast", None])
+    def test_a_map_for_the_wrong_rule_set_is_refused(self, analyzer, tmp_path, profile):
         # If the analyzer answers for a different profile than the one that
         # was asked for, the map says nothing about this preset.
         video = tmp_path / "clip.mp4"
         video.write_bytes(b"x")
-        analyzer.plan["force_profile"] = "broadcast"
+        analyzer.plan["force_profile"] = profile
         analyzer.write()
         adapter = FlashmapAdapter()
         with pytest.raises(FlashmapFailed) as caught:

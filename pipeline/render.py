@@ -70,11 +70,9 @@ def encode_profile_settings(name: str) -> dict:
 
 TEXT_SUBTITLE_CODECS = {"subrip", "srt", "mov_text", "ass", "ssa", "webvtt", "text"}
 
-# The cover card for a title that flashes end to end and has no calm frame to take a still
-# from. A flat dark neutral grey: dark enough that it can never be the bright side of a flash,
-# light enough to read as a card someone meant to put there rather than a dead screen. It is
-# a look choice, not a number from a spec, and verify does not take it on trust: it measures
-# the card and refuses anything that is not one flat colour.
+# The fallback card for a title with no calm frame. This grey is a product
+# choice. Verification compares the stored PNG to a fresh card made with
+# this setting and the source dimensions, in addition to measuring flatness.
 NEUTRAL_STILL_RGB = (40, 40, 40)
 
 
@@ -262,10 +260,8 @@ _FLAT_RE = re.compile(r"lavfi\.signalstats\.([YUV])(MIN|MAX)=([0-9.]+)")
 def still_is_flat(still_path: str | Path) -> tuple[bool, dict]:
     """Is this image one flat colour?
 
-    This is the check that makes "the cover is a neutral card" something verify knows rather
-    than something the pipeline claims. A frame lifted out of a film is never flat. It reads
-    the extremes of each plane straight out of ffmpeg, so nothing in the pipeline gets to say
-    what the picture was.
+    A source frame can be flat too. The plane extremes establish spatial
+    uniformity only. Verify separately checks the expected neutral card.
     """
     still_path = Path(still_path)
     if not still_path.exists():

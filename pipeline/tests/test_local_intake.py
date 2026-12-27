@@ -215,12 +215,14 @@ def test_incomplete_analysis_refused(tmp_path, monkeypatch, fault):
             if fault == "throw":
                 raise PipelineError("decoder failed")
             out_path.write_text("{}")
+            reported = "wrong" if fault == "profile" else profile
             return FlashMapDoc(
                 1,
                 "f" * 64 if fault == "identity" else sha,
-                "wrong" if fault == "profile" else profile,
+                reported,
                 [],
                 raw={
+                    "profile": {"name": reported},
                     "source": {
                         "frame_count": 1 if fault == "frames" else 2,
                         "last_pts_ms": -1000 if fault == "tail" else 500,
@@ -255,7 +257,7 @@ def test_review_uses_app_guard_union(tmp_path, monkeypatch):
                 sha,
                 profile,
                 [MapSegment(5000, 6000)],
-                raw={"source": {"frame_count": 2, "last_pts_ms": 9500}},
+                raw={"source": {"frame_count": 2, "last_pts_ms": 9500}, "profile": {"name": profile}},
             )
 
     monkeypatch.setattr(intake, "FlashmapAdapter", Analyzer)

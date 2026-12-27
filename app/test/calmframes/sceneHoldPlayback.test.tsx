@@ -35,6 +35,9 @@ function makeMedia() {
 
 const nowMs = () => SCENE_NOW;
 const defaultMap = signSceneMap(sceneMap());
+const broadcast = sceneMap();
+broadcast.profile.name = 'broadcast';
+const broadcastMap = signSceneMap(broadcast);
 function Guarded({
   media,
   mapText = defaultMap,
@@ -43,6 +46,7 @@ function Guarded({
   ready = true,
   offset = 0,
   strict = false,
+  broadcastText = broadcastMap,
 }: {
   media: MediaElementLike;
   mapText?: string | null;
@@ -51,13 +55,14 @@ function Guarded({
   ready?: boolean;
   offset?: number;
   strict?: boolean;
+  broadcastText?: string;
 }) {
   const ref = React.useRef<MediaElementLike | null>(media);
   const guard = useFlashGuard({
     mediaRef: ref,
     expectedSha256: SCENE_SHA,
     publicKeyBase64: SCENE_KEY,
-    mapTexts: { wcag: mapText, broadcast: mapText },
+    mapTexts: { wcag: mapText, broadcast: broadcastText },
     nowMs,
     titleId,
     foreground,
@@ -71,6 +76,7 @@ function Guarded({
   return (
     <>
       <Text testID="status">{guard.status}</Text>
+      <Text testID="rejection">{guard.rejection}</Text>
       <Text testID="covered">{guard.covered ? 'covered' : 'clear'}</Text>
       <Text testID="uri">{guard.coverImageUri ?? 'black'}</Text>
       <Text
@@ -341,7 +347,34 @@ describe('scene hold playback', () => {
     expect(read('uri')).toBe(jpegEnvelope());
     view.rerender(<Guarded media={media} strict />);
     await settle();
+    expect(read('status')).toBe('verified');
     at(media, 5);
+    expect(read('covered')).toBe('covered');
+    expect(read('uri')).toBe('black');
+  });
+
+  it('refuses a broadcast map in the default WCAG slot', async () => {
+    const media = makeMedia();
+    render(<Guarded media={media} mapText={broadcastMap} />);
+    await settle();
+    at(media, 1);
+    expect(read('status')).toBe('blocked');
+    expect(read('rejection')).toBe('wrong-profile');
+    expect(read('covered')).toBe('covered');
+  });
+
+  it('keeps the picture covered when the broadcast map is replaced by a WCAG copy', async () => {
+    const media = makeMedia();
+    const view = render(<Guarded media={media} strict />);
+    await settle();
+    at(media, 1);
+    expect(read('covered')).toBe('clear');
+
+    view.rerender(<Guarded media={media} strict broadcastText={defaultMap} />);
+    await settle();
+    at(media, 1);
+    expect(read('status')).toBe('blocked');
+    expect(read('rejection')).toBe('wrong-profile');
     expect(read('covered')).toBe('covered');
     expect(read('uri')).toBe('black');
   });

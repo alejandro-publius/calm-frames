@@ -55,7 +55,14 @@ from .catalog import (
     write_entry,
 )
 from .durable import atomic_write_text
-from .flashmap_adapter import PATTERN, FlashmapAdapter, FlashMapDoc, MapFormatError, load_map
+from .flashmap_adapter import (
+    PATTERN,
+    PRESET_SPECS,
+    FlashmapAdapter,
+    FlashMapDoc,
+    MapFormatError,
+    load_map,
+)
 from .hashing import sha256_file
 from .hideplan import (
     APP_PLAYBACK_MAPS,
@@ -73,7 +80,13 @@ from .hideplan import (
 from .layout import TitleLayout
 from .posters import STILL_FROM_NEUTRAL_CARD, STILL_FROM_SOURCE
 from .probe import VideoProbe
-from .render import cover_psnr, make_neutral_still, render_cover_model, still_is_flat
+from .render import (
+    NEUTRAL_STILL_RGB,
+    cover_psnr,
+    make_neutral_still,
+    render_cover_model,
+    still_is_flat,
+)
 from .sceneholds import SceneHold, verify_scene_assets
 
 # A covered span must match the cover still at least this closely, in dB.
@@ -599,6 +612,21 @@ def verify_title(
                 returncode=result.returncode,
             )
 
+        # A correctly signed map for this exact file may still have been
+        # prepared under a different rule set. The legacy extra-cautious
+        # preset is a WCAG analysis with different room settings.
+        spec = PRESET_SPECS.get(preset)
+        profile_ok = spec is not None and (
+            source_map.has_app_profile(spec.profile) if playback_compatible
+            else source_map.profile == spec.profile
+        )
+        report.add(
+            f"map_profile:{preset}",
+            profile_ok,
+            f"{prefix}map uses the requested rule set" if profile_ok else
+            f"{prefix}map does not declare the requested rule set",
+        )
+
         # 6a. The stored plan is the plan this map produces.
         try:
             plan = _load_plan(layout, preset)
@@ -993,25 +1021,30 @@ def verify_title(
         still_info, still_from = {}, ""
 
     if still_from == STILL_FROM_NEUTRAL_CARD:
-        # A title that flashes end to end has no frame that may be shown, so the cover is a
-        # flat card instead of a refusal. "Flat" is measured here, not believed: a frame of
-        # the film is never one colour, so this is what stops a neutral card being a way to
-        # smuggle a flagged frame through.
+        # A film can contain a uniform frame. Even an otherwise valid flat
+        # PNG must match the fallback we would produce for this title.
+        declaration_ok = (
+            still_info.get("neutral_rgb") == list(NEUTRAL_STILL_RGB)
+            and "time_ms" in still_info and still_info["time_ms"] is None
+        )
         try:
             flat, flat_detail = still_is_flat(layout.still_path)
-        except PipelineError as exc:
-            flat, flat_detail = False, {"error": str(exc)}
+            with TemporaryDirectory() as folder:
+                expected_card = Path(folder) / "card.png"
+                make_neutral_still(expected_card, width=probe.width, height=probe.height, rgb=NEUTRAL_STILL_RGB)
+                matches = sha256_file(layout.still_path) == sha256_file(expected_card)
+        except (OSError, PipelineError) as exc:
+            flat, matches, flat_detail = False, False, {"error": str(exc)}
+        verified_card = declaration_ok and flat and matches
         report.add(
             "cover_still_calm",
-            flat,
-            "the cover is a neutral card because every moment in this title is inside a "
-            "flagged span"
-            + (
-                ", and it measures as one flat colour"
-                if flat
-                else f", but it is not one flat colour: {flat_detail}"
-            ),
+            verified_card,
+            "the cover matches the generated neutral card and its declaration"
+            if verified_card else "the neutral cover or its declaration could not be verified",
             still_from=still_from,
+            declaration_ok=declaration_ok,
+            flat=flat,
+            matches_generated_card=matches,
             **flat_detail,
         )
     elif still_info and still_info.get("time_ms") is None:

@@ -4,7 +4,7 @@ import { CheckedTitle } from '../../src/calmframes/titleStatus';
 /** Existing reader messages, plus the generic and viewing-settings refusals. */
 export function unavailableVariants(base: CheckedTitle): Array<[string, CheckedTitle]> {
   const rejections: MapRejection[] = ['missing', 'stale', 'unsigned', 'unknown-key',
-    'bad-signature', 'wrong-file', 'wrong-version', 'unparseable'];
+    'bad-signature', 'wrong-file', 'wrong-profile', 'wrong-version', 'unparseable'];
   return [
     ...rejections.map((rejection): [string, CheckedTitle] => [rejection, {
       ...base, status: rejection === 'missing' ? 'pending' : 'failed',
