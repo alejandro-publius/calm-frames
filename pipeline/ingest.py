@@ -408,21 +408,24 @@ def _prepare(
     series = LumaSeries.from_dict(json.loads(layout.luma_path.read_text()))
 
     # 5. The cover still, one calm frame reused by every preset.
-    def do_still() -> dict:
-        # A title that flashes end to end has no frame that may be shown, so the cover is a
-        # flat neutral card instead. That is not a quiet refusal: the manifest and the catalog
-        # entry both say the cover is a card and not a frame of the film, and verify measures
-        # the card rather than believing it.
-        try:
-            time_ms: float | None = choose_cover_still_time(
-                union, duration_ms, margin_ms=options.calm_margin_ms, series=series
-            )
-        except PipelineError:
-            time_ms = None
+    still_inputs = {
+        "union": [(i.start_ms, i.end_ms) for i in union],
+        "calm_margin_ms": options.calm_margin_ms,
+    }
+    try:
+        time_ms: float | None = choose_cover_still_time(
+            union, duration_ms, margin_ms=options.calm_margin_ms, series=series
+        )
+    except PipelineError:
+        time_ms = None
+        # A new card colour must also rebuild the renditions that use the
+        # card. Sampled covers keep their original cache identity.
+        still_inputs["neutral_card_rgb"] = list(NEUTRAL_STILL_RGB)
 
+    def do_still() -> dict:
         if time_ms is None:
             make_neutral_still(
-                layout.still_path, width=probe.width, height=probe.height
+                layout.still_path, width=probe.width, height=probe.height, rgb=NEUTRAL_STILL_RGB
             )
             manifest = {
                 "time_ms": None,
@@ -453,10 +456,7 @@ def _prepare(
 
     steps.run(
         "still",
-        {
-            "union": [(i.start_ms, i.end_ms) for i in union],
-            "calm_margin_ms": options.calm_margin_ms,
-        },
+        still_inputs,
         [layout.still_path, layout.still_manifest_path],
         do_still,
         depends_on=["luma", *[f"plan:{p}" for p in presets]],

@@ -148,3 +148,30 @@ def test_previously_flat_only_card_is_checked_again_once(tmp_path, analyzer, key
     assert fresh.publishable and fresh.steps_run == ["verify"]
     again = ingest_title(source, old.layout.workdir, options)
     assert again.publishable and again.steps_run == []
+
+
+@needs_ffmpeg
+def test_changing_the_configured_card_rebuilds_the_cover_and_rendition(
+    tmp_path, analyzer, keypair, monkeypatch
+):
+    from pipeline import ingest, verify
+
+    private, public = keypair
+    source = make_calm_clip(tmp_path / "card.mp4", seconds=4)
+    analyzer.flag("card.mp4", segments_all=[[0, 4000, "general"]])
+    options = IngestOptions(presets=["wcag"], key=str(private), pub=str(public),
+                            x264_preset="ultrafast", poster_count=1, bif_interval_ms=2000)
+    original = ingest_title(source, tmp_path / "work", options)
+    assert original.publishable
+    previous = original.layout.still_path.read_bytes()
+    new_grey = (48, 48, 48)
+    monkeypatch.setattr(ingest, "NEUTRAL_STILL_RGB", new_grey)
+    monkeypatch.setattr(verify, "NEUTRAL_STILL_RGB", new_grey)
+    updated = ingest_title(source, original.layout.workdir, options)
+    assert "still" in updated.steps_run and "rendition:wcag" in updated.steps_run
+    assert "analyze:wcag" in updated.steps_skipped
+    assert updated.publishable and updated.layout.still_path.read_bytes() != previous
+    manifest = json.loads(updated.layout.still_manifest_path.read_text())
+    assert manifest["neutral_rgb"] == list(new_grey)
+    again = ingest_title(source, original.layout.workdir, options)
+    assert again.publishable and again.steps_run == []
