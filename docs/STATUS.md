@@ -1,3 +1,7 @@
+**December 27 profile binding.** The app and hook now reject maps whose signed
+profile name differs from the requested profile. Signed, numbers-only tests
+cover the title list, registry and playback guard. No new device or media review.
+
 **October 27 dependency closure:** original item 12 is complete and merged in
 [PR 21](https://github.com/alejandro-publius/calm-frames/pull/21).
 Exact-lock Debug and Release builds, shipped inventories and actual read-only

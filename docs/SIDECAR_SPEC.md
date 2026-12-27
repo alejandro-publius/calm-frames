@@ -19,7 +19,9 @@ spec text they came from, and the map repeats the ones it used so a reader never
    a key you do not hold, or bound to a different file is not a map. Keep the picture hidden.
 2. **Check the binding.** `source.sha256` is the SHA-256 of the video file the map describes.
    Hash the file you are about to play and compare. A map that verifies against a different
-   file tells you nothing about this one.
+   file tells you nothing about this one. For each requested profile, also require an exact
+   match with the signed `profile.name`. A file can have different findings under different
+   profiles, even when the signer and file hash match.
 3. **Check the signature against a key you already hold.** The map carries a copy of the public
    key so it can be self checked, but a self check only proves the map is internally consistent.
    Trust comes from the key you shipped, not from the key in the file.

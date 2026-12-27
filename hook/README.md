@@ -93,6 +93,10 @@ against a clean `vega-video-sample` checkout: <!--n results/integration_diff.jso
 - **A SHA-256 per title**, of the file that will play. That hash is the
   binding: a map that verifies against a different file says nothing about this
   one, and the guard refuses it.
+- **A matching map for each required profile.** Every preset needs `wcag`.
+  Broadcast and Extra cautious also need `broadcast`. The guard checks the
+  signed `profile.name` against each key in `mapTexts` or `mapUrls` that the
+  preset requests. Copying a WCAG map into both slots keeps the picture hidden.
 
 ## Fail closed
 
