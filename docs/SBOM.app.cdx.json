@@ -6408,6 +6408,45 @@
     },
     {
       "type": "library",
+      "name": "nonrecursive-glob-match",
+      "group": "@isaacs",
+      "version": "1.1.13",
+      "bom-ref": "calm-frames-app@0.1.0|@isaacs/nonrecursive-glob-match@1.1.13",
+      "licenses": [
+        {
+          "license": {
+            "id": "BlueOak-1.0.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40isaacs/nonrecursive-glob-match@1.1.13",
+      "externalReferences": [
+        {
+          "url": "https://registry.npmjs.org/@isaacs/nonrecursive-glob-match/-/nonrecursive-glob-match-1.1.13.tgz",
+          "type": "distribution",
+          "hashes": [
+            {
+              "alg": "SHA-512",
+              "content": "6a9d877456111953adbe5116728e14eabae8286f1e1488d50993e081b081cdcb4643f6ff53a005a5f62241acc4929a3b687c5fe9eeeb2638ee46db5b7200b295"
+            }
+          ],
+          "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+        }
+      ],
+      "properties": [
+        {
+          "name": "cdx:npm:package:development",
+          "value": "true"
+        },
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/@isaacs/nonrecursive-glob-match"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "ttlcache",
       "group": "@isaacs",
       "version": "1.4.1",
@@ -9184,8 +9223,8 @@
           "type": "library",
           "name": "eslint-plugin",
           "group": "@typescript-eslint",
-          "version": "8.70.0",
-          "bom-ref": "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/eslint-plugin@8.70.0",
+          "version": "8.77.0",
+          "bom-ref": "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/eslint-plugin@8.77.0",
           "licenses": [
             {
               "license": {
@@ -9194,15 +9233,15 @@
               }
             }
           ],
-          "purl": "pkg:npm/%40typescript-eslint/eslint-plugin@8.70.0",
+          "purl": "pkg:npm/%40typescript-eslint/eslint-plugin@8.77.0",
           "externalReferences": [
             {
-              "url": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.70.0.tgz",
+              "url": "https://registry.npmjs.org/@typescript-eslint/eslint-plugin/-/eslint-plugin-8.77.0.tgz",
               "type": "distribution",
               "hashes": [
                 {
                   "alg": "SHA-512",
-                  "content": "feff0766de91972219c41de7b5e8442ce71471fc4a3d51965e741d26e1d19b3aea805f27432a5c0bfa31196f8eb78546283abcd57ba03cac71d27e4f06d7fd3c"
+                  "content": "aa6b81947b00b55df4d55dfc7a8ba45dae40eb5913ac09374429740837681ebc82a37cf44aad3ea3c2aab58a0b1525f906d498a6b23c05a6ed0daf426178f22c"
                 }
               ],
               "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -9223,8 +9262,8 @@
           "type": "library",
           "name": "scope-manager",
           "group": "@typescript-eslint",
-          "version": "8.70.0",
-          "bom-ref": "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/scope-manager@8.70.0",
+          "version": "8.77.0",
+          "bom-ref": "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/scope-manager@8.77.0",
           "licenses": [
             {
               "license": {
@@ -9233,15 +9272,15 @@
               }
             }
           ],
-          "purl": "pkg:npm/%40typescript-eslint/scope-manager@8.70.0",
+          "purl": "pkg:npm/%40typescript-eslint/scope-manager@8.77.0",
           "externalReferences": [
             {
-              "url": "https://registry.npmjs.org/@typescript-eslint/scope-manager/-/scope-manager-8.70.0.tgz",
+              "url": "https://registry.npmjs.org/@typescript-eslint/scope-manager/-/scope-manager-8.77.0.tgz",
               "type": "distribution",
               "hashes": [
                 {
                   "alg": "SHA-512",
-                  "content": "f273f72b0879865819e0589c1af9b39c09897bc50be2c754f2d2ee92b3da32e4260ee93863cc587f3bbf698656e314f624281cec7fd3a43239706971716252a9"
+                  "content": "5f00191ffb83bbe9a67f18fef114103d526100a8beb1754c0764361a67e1969741822d4483266291b4f6529aa1501b16af23b1637e9ebafad3ca029bfe188fa6"
                 }
               ],
               "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -9262,8 +9301,8 @@
           "type": "library",
           "name": "type-utils",
           "group": "@typescript-eslint",
-          "version": "8.70.0",
-          "bom-ref": "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/type-utils@8.70.0",
+          "version": "8.77.0",
+          "bom-ref": "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/type-utils@8.77.0",
           "licenses": [
             {
               "license": {
@@ -9272,15 +9311,15 @@
               }
             }
           ],
-          "purl": "pkg:npm/%40typescript-eslint/type-utils@8.70.0",
+          "purl": "pkg:npm/%40typescript-eslint/type-utils@8.77.0",
           "externalReferences": [
             {
-              "url": "https://registry.npmjs.org/@typescript-eslint/type-utils/-/type-utils-8.70.0.tgz",
+              "url": "https://registry.npmjs.org/@typescript-eslint/type-utils/-/type-utils-8.77.0.tgz",
               "type": "distribution",
               "hashes": [
                 {
                   "alg": "SHA-512",
-                  "content": "35430a2216156952152e744bf4246df9555cb8b8121d40a95e7e3ff8af30aa5faf7489d4cefc7c06350ed6827b706f6c8631492ad17c17c1e1da40a1dff28157"
+                  "content": "b55ee40c286ec635aef4335e81eff634baebe0a2723378e6f7a41e3b3f875429d3c5e969103c8655ecef50d3247cc339ed0eab1c421ad3b27122641bd9be9634"
                 }
               ],
               "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -9301,8 +9340,8 @@
           "type": "library",
           "name": "utils",
           "group": "@typescript-eslint",
-          "version": "8.70.0",
-          "bom-ref": "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/utils@8.70.0",
+          "version": "8.77.0",
+          "bom-ref": "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/utils@8.77.0",
           "licenses": [
             {
               "license": {
@@ -9311,15 +9350,15 @@
               }
             }
           ],
-          "purl": "pkg:npm/%40typescript-eslint/utils@8.70.0",
+          "purl": "pkg:npm/%40typescript-eslint/utils@8.77.0",
           "externalReferences": [
             {
-              "url": "https://registry.npmjs.org/@typescript-eslint/utils/-/utils-8.70.0.tgz",
+              "url": "https://registry.npmjs.org/@typescript-eslint/utils/-/utils-8.77.0.tgz",
               "type": "distribution",
               "hashes": [
                 {
                   "alg": "SHA-512",
-                  "content": "a199ad289cffe1fb9f676a77f829f78a31288dc75f47ed736031f6c4a62b125cb4751fd0ff5c543d108e94a1b1a1defc9d6954d949c37b4f466774da92704518"
+                  "content": "298cecbd07b44a901b2f0c50af842008d84e97a56adc7bdca92ef7194b196d2592d90f979f2424281dcf7df1af326c1969b51f181a7b055cfbc5269dd3bec838"
                 }
               ],
               "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -9340,8 +9379,8 @@
           "type": "library",
           "name": "visitor-keys",
           "group": "@typescript-eslint",
-          "version": "8.70.0",
-          "bom-ref": "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/visitor-keys@8.70.0",
+          "version": "8.77.0",
+          "bom-ref": "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/visitor-keys@8.77.0",
           "licenses": [
             {
               "license": {
@@ -9350,15 +9389,15 @@
               }
             }
           ],
-          "purl": "pkg:npm/%40typescript-eslint/visitor-keys@8.70.0",
+          "purl": "pkg:npm/%40typescript-eslint/visitor-keys@8.77.0",
           "externalReferences": [
             {
-              "url": "https://registry.npmjs.org/@typescript-eslint/visitor-keys/-/visitor-keys-8.70.0.tgz",
+              "url": "https://registry.npmjs.org/@typescript-eslint/visitor-keys/-/visitor-keys-8.77.0.tgz",
               "type": "distribution",
               "hashes": [
                 {
                   "alg": "SHA-512",
-                  "content": "0680bc3e23b81e4768d1354987d36dc6be4cc4f0c8effa05b2bca03790037a51527971bfaa036eb9c20603e2f967a2693d313fb917dc4d6b6c7236d46ae7dea5"
+                  "content": "7bd3da99079943c6baf5f2702788d7d7c1881855209dac76b8a055589957ce737bc0923c72b7af583a3784a203139630f4c03095bec8086fee5770c0ab811fb1"
                 }
               ],
               "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -11888,8 +11927,8 @@
       "type": "library",
       "name": "parser",
       "group": "@typescript-eslint",
-      "version": "8.70.0",
-      "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/parser@8.70.0",
+      "version": "8.77.0",
+      "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/parser@8.77.0",
       "licenses": [
         {
           "license": {
@@ -11898,15 +11937,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40typescript-eslint/parser@8.70.0",
+      "purl": "pkg:npm/%40typescript-eslint/parser@8.77.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.70.0.tgz",
+          "url": "https://registry.npmjs.org/@typescript-eslint/parser/-/parser-8.77.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "cd8beb9a3f58c5deb7506697c3e91db7a034174b34aaf789cae6ad20cefb6d80b60c4e2982683b6b9d2ef0b47b3d1b57774c7e87e4e5dde5da6c69b4e9259ddd"
+              "content": "f4cfe410e14b82a8136194f299c2479affe5b7bfac17975cbe0af7d40264b8cdda10f5691339bb4056be167cdb76110093a64559b3020a533058a554293b8a8d"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -11927,8 +11966,8 @@
           "type": "library",
           "name": "scope-manager",
           "group": "@typescript-eslint",
-          "version": "8.70.0",
-          "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/parser@8.70.0|@typescript-eslint/scope-manager@8.70.0",
+          "version": "8.77.0",
+          "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/parser@8.77.0|@typescript-eslint/scope-manager@8.77.0",
           "licenses": [
             {
               "license": {
@@ -11937,15 +11976,15 @@
               }
             }
           ],
-          "purl": "pkg:npm/%40typescript-eslint/scope-manager@8.70.0",
+          "purl": "pkg:npm/%40typescript-eslint/scope-manager@8.77.0",
           "externalReferences": [
             {
-              "url": "https://registry.npmjs.org/@typescript-eslint/scope-manager/-/scope-manager-8.70.0.tgz",
+              "url": "https://registry.npmjs.org/@typescript-eslint/scope-manager/-/scope-manager-8.77.0.tgz",
               "type": "distribution",
               "hashes": [
                 {
                   "alg": "SHA-512",
-                  "content": "f273f72b0879865819e0589c1af9b39c09897bc50be2c754f2d2ee92b3da32e4260ee93863cc587f3bbf698656e314f624281cec7fd3a43239706971716252a9"
+                  "content": "5f00191ffb83bbe9a67f18fef114103d526100a8beb1754c0764361a67e1969741822d4483266291b4f6529aa1501b16af23b1637e9ebafad3ca029bfe188fa6"
                 }
               ],
               "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -11966,8 +12005,8 @@
           "type": "library",
           "name": "visitor-keys",
           "group": "@typescript-eslint",
-          "version": "8.70.0",
-          "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/parser@8.70.0|@typescript-eslint/visitor-keys@8.70.0",
+          "version": "8.77.0",
+          "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/parser@8.77.0|@typescript-eslint/visitor-keys@8.77.0",
           "licenses": [
             {
               "license": {
@@ -11976,15 +12015,15 @@
               }
             }
           ],
-          "purl": "pkg:npm/%40typescript-eslint/visitor-keys@8.70.0",
+          "purl": "pkg:npm/%40typescript-eslint/visitor-keys@8.77.0",
           "externalReferences": [
             {
-              "url": "https://registry.npmjs.org/@typescript-eslint/visitor-keys/-/visitor-keys-8.70.0.tgz",
+              "url": "https://registry.npmjs.org/@typescript-eslint/visitor-keys/-/visitor-keys-8.77.0.tgz",
               "type": "distribution",
               "hashes": [
                 {
                   "alg": "SHA-512",
-                  "content": "0680bc3e23b81e4768d1354987d36dc6be4cc4f0c8effa05b2bca03790037a51527971bfaa036eb9c20603e2f967a2693d313fb917dc4d6b6c7236d46ae7dea5"
+                  "content": "7bd3da99079943c6baf5f2702788d7d7c1881855209dac76b8a055589957ce737bc0923c72b7af583a3784a203139630f4c03095bec8086fee5770c0ab811fb1"
                 }
               ],
               "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -12005,7 +12044,7 @@
           "type": "library",
           "name": "eslint-visitor-keys",
           "version": "5.0.1",
-          "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/parser@8.70.0|eslint-visitor-keys@5.0.1",
+          "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/parser@8.77.0|eslint-visitor-keys@5.0.1",
           "licenses": [
             {
               "license": {
@@ -12045,8 +12084,8 @@
       "type": "library",
       "name": "project-service",
       "group": "@typescript-eslint",
-      "version": "8.70.0",
-      "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/project-service@8.70.0",
+      "version": "8.77.0",
+      "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/project-service@8.77.0",
       "licenses": [
         {
           "license": {
@@ -12055,15 +12094,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40typescript-eslint/project-service@8.70.0",
+      "purl": "pkg:npm/%40typescript-eslint/project-service@8.77.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@typescript-eslint/project-service/-/project-service-8.70.0.tgz",
+          "url": "https://registry.npmjs.org/@typescript-eslint/project-service/-/project-service-8.77.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "8451db4cdaa153d1bed9e2855c20556f5b63153fcb71e889e3e1df2cee294e90c8d0a1e2ea26a3a5c14591a490f605e60a1ee7f360343ed85a6b211d37a9aca5"
+              "content": "975d9a0165c8b7be4d9de51193ff41fd084df79795fb956af2e47114801979a270319103c8cadd64259be5a8572e2814e61e0b057eabf45da671e7b8e6b5ca9d"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -12164,8 +12203,8 @@
       "type": "library",
       "name": "tsconfig-utils",
       "group": "@typescript-eslint",
-      "version": "8.70.0",
-      "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/tsconfig-utils@8.70.0",
+      "version": "8.77.0",
+      "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/tsconfig-utils@8.77.0",
       "licenses": [
         {
           "license": {
@@ -12174,15 +12213,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40typescript-eslint/tsconfig-utils@8.70.0",
+      "purl": "pkg:npm/%40typescript-eslint/tsconfig-utils@8.77.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@typescript-eslint/tsconfig-utils/-/tsconfig-utils-8.70.0.tgz",
+          "url": "https://registry.npmjs.org/@typescript-eslint/tsconfig-utils/-/tsconfig-utils-8.77.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "69d9e479e36af52ab5b147f8f8545573429d818821cec805a5949055956f6342c2b94b8dd059d08321b3089782e1f5b571d5ec78102353610ea942236cd71953"
+              "content": "d0bf9142f2ba0d22b838c7d88a571555b5046cd41f6cdbf908d61138efe24ce6773f6f8a14ff83eda3d0408c21528beb345406c69e22ed900493b0399a6b4e36"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -12322,8 +12361,8 @@
       "type": "library",
       "name": "types",
       "group": "@typescript-eslint",
-      "version": "8.70.0",
-      "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/types@8.70.0",
+      "version": "8.77.0",
+      "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/types@8.77.0",
       "licenses": [
         {
           "license": {
@@ -12332,15 +12371,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40typescript-eslint/types@8.70.0",
+      "purl": "pkg:npm/%40typescript-eslint/types@8.77.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@typescript-eslint/types/-/types-8.70.0.tgz",
+          "url": "https://registry.npmjs.org/@typescript-eslint/types/-/types-8.77.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "6ac4ce218843838cddcce49c0b26b2b6bb15ddc47a07879c3d0957c3f749226ec9fcc653b42b5f54823d243f067a1e234c2acafd77ba720e547afa2578c72825"
+              "content": "347133f6712cb99febd13759b22c770deb08dc4e9162d920fc08efa261f1310c61d3f50298b7fd21ed92274f20c68b2a6f2823fc61e5325fff7276888f16fc68"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -12361,8 +12400,8 @@
       "type": "library",
       "name": "typescript-estree",
       "group": "@typescript-eslint",
-      "version": "8.70.0",
-      "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0",
+      "version": "8.77.0",
+      "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0",
       "licenses": [
         {
           "license": {
@@ -12371,15 +12410,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40typescript-eslint/typescript-estree@8.70.0",
+      "purl": "pkg:npm/%40typescript-eslint/typescript-estree@8.77.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/@typescript-eslint/typescript-estree/-/typescript-estree-8.70.0.tgz",
+          "url": "https://registry.npmjs.org/@typescript-eslint/typescript-estree/-/typescript-estree-8.77.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "77d3661cc3c4290ed008b2e6d63237ce6a100704f92b01588d7049f729997ca09453ee6b99347290a005bc7e509ff64276cdc2100152f4e0bd33f8e49745f66c"
+              "content": "bf31a06412c52d08c548fe7b65bf870f5286fb1bd2e979c95890e5ec4c1816e0f6a2784134e2e0e5c5c696cfcc25479d108cbffa23bc3a10a28c5cc0d530d217"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -12400,8 +12439,8 @@
           "type": "library",
           "name": "visitor-keys",
           "group": "@typescript-eslint",
-          "version": "8.70.0",
-          "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0|@typescript-eslint/visitor-keys@8.70.0",
+          "version": "8.77.0",
+          "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|@typescript-eslint/visitor-keys@8.77.0",
           "licenses": [
             {
               "license": {
@@ -12410,15 +12449,15 @@
               }
             }
           ],
-          "purl": "pkg:npm/%40typescript-eslint/visitor-keys@8.70.0",
+          "purl": "pkg:npm/%40typescript-eslint/visitor-keys@8.77.0",
           "externalReferences": [
             {
-              "url": "https://registry.npmjs.org/@typescript-eslint/visitor-keys/-/visitor-keys-8.70.0.tgz",
+              "url": "https://registry.npmjs.org/@typescript-eslint/visitor-keys/-/visitor-keys-8.77.0.tgz",
               "type": "distribution",
               "hashes": [
                 {
                   "alg": "SHA-512",
-                  "content": "0680bc3e23b81e4768d1354987d36dc6be4cc4f0c8effa05b2bca03790037a51527971bfaa036eb9c20603e2f967a2693d313fb917dc4d6b6c7236d46ae7dea5"
+                  "content": "7bd3da99079943c6baf5f2702788d7d7c1881855209dac76b8a055589957ce737bc0923c72b7af583a3784a203139630f4c03095bec8086fee5770c0ab811fb1"
                 }
               ],
               "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -12439,7 +12478,7 @@
           "type": "library",
           "name": "balanced-match",
           "version": "4.0.4",
-          "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0|balanced-match@4.0.4",
+          "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|balanced-match@4.0.4",
           "licenses": [
             {
               "license": {
@@ -12476,8 +12515,8 @@
         {
           "type": "library",
           "name": "brace-expansion",
-          "version": "5.0.12",
-          "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0|brace-expansion@5.0.12",
+          "version": "5.1.6",
+          "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|brace-expansion@5.1.6",
           "licenses": [
             {
               "license": {
@@ -12486,15 +12525,15 @@
               }
             }
           ],
-          "purl": "pkg:npm/brace-expansion@5.0.12",
+          "purl": "pkg:npm/brace-expansion@5.1.6",
           "externalReferences": [
             {
-              "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.0.12.tgz",
+              "url": "https://registry.npmjs.org/brace-expansion/-/brace-expansion-5.1.6.tgz",
               "type": "distribution",
               "hashes": [
                 {
                   "alg": "SHA-512",
-                  "content": "628bd0debce168b308ac38cd0cc90d4b4d6d79af77aa11211b9c72f1febe47497e770dca8bee6c0a822823de368ae2d94c75a881692d830543854d3d88d12299"
+                  "content": "e6510543e974c9cc329d191cedff429f2df63dedad981bc4d86eeab655d1f9b168dbbd23f4dd2fe69503b89403cdbcc53f05631048a3b3bd0531e027bf86ec4b"
                 }
               ],
               "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -12515,7 +12554,7 @@
           "type": "library",
           "name": "eslint-visitor-keys",
           "version": "5.0.1",
-          "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0|eslint-visitor-keys@5.0.1",
+          "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|eslint-visitor-keys@5.0.1",
           "licenses": [
             {
               "license": {
@@ -12552,8 +12591,8 @@
         {
           "type": "library",
           "name": "minimatch",
-          "version": "10.2.6",
-          "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0|minimatch@10.2.6",
+          "version": "11.0.28",
+          "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|minimatch@11.0.28",
           "licenses": [
             {
               "license": {
@@ -12562,15 +12601,15 @@
               }
             }
           ],
-          "purl": "pkg:npm/minimatch@10.2.6",
+          "purl": "pkg:npm/minimatch@11.0.28",
           "externalReferences": [
             {
-              "url": "https://registry.npmjs.org/minimatch/-/minimatch-10.2.6.tgz",
+              "url": "https://registry.npmjs.org/minimatch/-/minimatch-11.0.28.tgz",
               "type": "distribution",
               "hashes": [
                 {
                   "alg": "SHA-512",
-                  "content": "be92d012cf952c2af59d4d015d2d3b99a628170943007d209e042ebadb71230bad0c510c1ead9b957fbcbe98310dd2b72753f08c22627a9efb3a2b536782e5d4"
+                  "content": "8ed5c6fdc46b23546811b06a6db3182c0ffead7939daf15bb1ba39c16e3e6270675308501db553d3f98f81d7f04e52aada6d8c191ad62842d8fd4a2601a2f455"
                 }
               ],
               "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -12591,7 +12630,7 @@
           "type": "library",
           "name": "semver",
           "version": "7.8.6",
-          "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0|semver@7.8.6",
+          "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|semver@7.8.6",
           "licenses": [
             {
               "license": {
@@ -12629,7 +12668,7 @@
           "type": "library",
           "name": "ts-api-utils",
           "version": "2.5.0",
-          "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0|ts-api-utils@2.5.0",
+          "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|ts-api-utils@2.5.0",
           "licenses": [
             {
               "license": {
@@ -19195,8 +19234,8 @@
           "type": "library",
           "name": "scope-manager",
           "group": "@typescript-eslint",
-          "version": "8.70.0",
-          "bom-ref": "calm-frames-app@0.1.0|eslint-plugin-jest@29.16.6|@typescript-eslint/scope-manager@8.70.0",
+          "version": "8.77.0",
+          "bom-ref": "calm-frames-app@0.1.0|eslint-plugin-jest@29.16.6|@typescript-eslint/scope-manager@8.77.0",
           "licenses": [
             {
               "license": {
@@ -19205,15 +19244,15 @@
               }
             }
           ],
-          "purl": "pkg:npm/%40typescript-eslint/scope-manager@8.70.0",
+          "purl": "pkg:npm/%40typescript-eslint/scope-manager@8.77.0",
           "externalReferences": [
             {
-              "url": "https://registry.npmjs.org/@typescript-eslint/scope-manager/-/scope-manager-8.70.0.tgz",
+              "url": "https://registry.npmjs.org/@typescript-eslint/scope-manager/-/scope-manager-8.77.0.tgz",
               "type": "distribution",
               "hashes": [
                 {
                   "alg": "SHA-512",
-                  "content": "f273f72b0879865819e0589c1af9b39c09897bc50be2c754f2d2ee92b3da32e4260ee93863cc587f3bbf698656e314f624281cec7fd3a43239706971716252a9"
+                  "content": "5f00191ffb83bbe9a67f18fef114103d526100a8beb1754c0764361a67e1969741822d4483266291b4f6529aa1501b16af23b1637e9ebafad3ca029bfe188fa6"
                 }
               ],
               "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -19234,8 +19273,8 @@
           "type": "library",
           "name": "utils",
           "group": "@typescript-eslint",
-          "version": "8.70.0",
-          "bom-ref": "calm-frames-app@0.1.0|eslint-plugin-jest@29.16.6|@typescript-eslint/utils@8.70.0",
+          "version": "8.77.0",
+          "bom-ref": "calm-frames-app@0.1.0|eslint-plugin-jest@29.16.6|@typescript-eslint/utils@8.77.0",
           "licenses": [
             {
               "license": {
@@ -19244,15 +19283,15 @@
               }
             }
           ],
-          "purl": "pkg:npm/%40typescript-eslint/utils@8.70.0",
+          "purl": "pkg:npm/%40typescript-eslint/utils@8.77.0",
           "externalReferences": [
             {
-              "url": "https://registry.npmjs.org/@typescript-eslint/utils/-/utils-8.70.0.tgz",
+              "url": "https://registry.npmjs.org/@typescript-eslint/utils/-/utils-8.77.0.tgz",
               "type": "distribution",
               "hashes": [
                 {
                   "alg": "SHA-512",
-                  "content": "a199ad289cffe1fb9f676a77f829f78a31288dc75f47ed736031f6c4a62b125cb4751fd0ff5c543d108e94a1b1a1defc9d6954d949c37b4f466774da92704518"
+                  "content": "298cecbd07b44a901b2f0c50af842008d84e97a56adc7bdca92ef7194b196d2592d90f979f2424281dcf7df1af326c1969b51f181a7b055cfbc5269dd3bec838"
                 }
               ],
               "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -19273,8 +19312,8 @@
           "type": "library",
           "name": "visitor-keys",
           "group": "@typescript-eslint",
-          "version": "8.70.0",
-          "bom-ref": "calm-frames-app@0.1.0|eslint-plugin-jest@29.16.6|@typescript-eslint/visitor-keys@8.70.0",
+          "version": "8.77.0",
+          "bom-ref": "calm-frames-app@0.1.0|eslint-plugin-jest@29.16.6|@typescript-eslint/visitor-keys@8.77.0",
           "licenses": [
             {
               "license": {
@@ -19283,15 +19322,15 @@
               }
             }
           ],
-          "purl": "pkg:npm/%40typescript-eslint/visitor-keys@8.70.0",
+          "purl": "pkg:npm/%40typescript-eslint/visitor-keys@8.77.0",
           "externalReferences": [
             {
-              "url": "https://registry.npmjs.org/@typescript-eslint/visitor-keys/-/visitor-keys-8.70.0.tgz",
+              "url": "https://registry.npmjs.org/@typescript-eslint/visitor-keys/-/visitor-keys-8.77.0.tgz",
               "type": "distribution",
               "hashes": [
                 {
                   "alg": "SHA-512",
-                  "content": "0680bc3e23b81e4768d1354987d36dc6be4cc4f0c8effa05b2bca03790037a51527971bfaa036eb9c20603e2f967a2693d313fb917dc4d6b6c7236d46ae7dea5"
+                  "content": "7bd3da99079943c6baf5f2702788d7d7c1881855209dac76b8a055589957ce737bc0923c72b7af583a3784a203139630f4c03095bec8086fee5770c0ab811fb1"
                 }
               ],
               "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -43907,6 +43946,9 @@
       "ref": "calm-frames-app@0.1.0|@humanwhocodes/object-schema@2.0.3"
     },
     {
+      "ref": "calm-frames-app@0.1.0|@isaacs/nonrecursive-glob-match@1.1.13"
+    },
+    {
       "ref": "calm-frames-app@0.1.0|@isaacs/ttlcache@1.4.1"
     },
     {
@@ -44607,10 +44649,10 @@
       "dependsOn": [
         "calm-frames-app@0.1.0|@babel/core@7.29.7",
         "calm-frames-app@0.1.0|@babel/eslint-parser@7.29.7",
-        "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/eslint-plugin@8.70.0",
+        "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/eslint-plugin@8.77.0",
         "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|eslint-config-prettier@8.10.2",
         "calm-frames-app@0.1.0|@react-native/eslint-plugin@0.83.0",
-        "calm-frames-app@0.1.0|@typescript-eslint/parser@8.70.0",
+        "calm-frames-app@0.1.0|@typescript-eslint/parser@8.77.0",
         "calm-frames-app@0.1.0|eslint-plugin-eslint-comments@3.2.0",
         "calm-frames-app@0.1.0|eslint-plugin-ft-flow@2.0.3",
         "calm-frames-app@0.1.0|eslint-plugin-jest@29.16.6",
@@ -44622,56 +44664,56 @@
       ]
     },
     {
-      "ref": "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/eslint-plugin@8.70.0",
+      "ref": "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/eslint-plugin@8.77.0",
       "dependsOn": [
         "calm-frames-app@0.1.0|@eslint-community/regexpp@4.12.2",
-        "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/scope-manager@8.70.0",
-        "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/type-utils@8.70.0",
-        "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/utils@8.70.0",
-        "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/visitor-keys@8.70.0",
+        "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/scope-manager@8.77.0",
+        "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/type-utils@8.77.0",
+        "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/utils@8.77.0",
+        "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/visitor-keys@8.77.0",
         "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|ignore@7.0.9",
         "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|ts-api-utils@2.5.0",
-        "calm-frames-app@0.1.0|@typescript-eslint/parser@8.70.0",
+        "calm-frames-app@0.1.0|@typescript-eslint/parser@8.77.0",
         "calm-frames-app@0.1.0|eslint@8.57.1",
         "calm-frames-app@0.1.0|natural-compare@1.4.0",
         "calm-frames-app@0.1.0|typescript@5.8.3"
       ]
     },
     {
-      "ref": "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/scope-manager@8.70.0",
+      "ref": "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/scope-manager@8.77.0",
       "dependsOn": [
-        "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/visitor-keys@8.70.0",
-        "calm-frames-app@0.1.0|@typescript-eslint/types@8.70.0"
+        "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/visitor-keys@8.77.0",
+        "calm-frames-app@0.1.0|@typescript-eslint/types@8.77.0"
       ]
     },
     {
-      "ref": "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/type-utils@8.70.0",
+      "ref": "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/type-utils@8.77.0",
       "dependsOn": [
-        "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/utils@8.70.0",
+        "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/utils@8.77.0",
         "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|ts-api-utils@2.5.0",
-        "calm-frames-app@0.1.0|@typescript-eslint/types@8.70.0",
-        "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0",
+        "calm-frames-app@0.1.0|@typescript-eslint/types@8.77.0",
+        "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0",
         "calm-frames-app@0.1.0|debug@4.4.3",
         "calm-frames-app@0.1.0|eslint@8.57.1",
         "calm-frames-app@0.1.0|typescript@5.8.3"
       ]
     },
     {
-      "ref": "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/utils@8.70.0",
+      "ref": "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/utils@8.77.0",
       "dependsOn": [
         "calm-frames-app@0.1.0|@eslint-community/eslint-utils@4.10.1",
-        "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/scope-manager@8.70.0",
-        "calm-frames-app@0.1.0|@typescript-eslint/types@8.70.0",
-        "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0",
+        "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/scope-manager@8.77.0",
+        "calm-frames-app@0.1.0|@typescript-eslint/types@8.77.0",
+        "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0",
         "calm-frames-app@0.1.0|eslint@8.57.1",
         "calm-frames-app@0.1.0|typescript@5.8.3"
       ]
     },
     {
-      "ref": "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/visitor-keys@8.70.0",
+      "ref": "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|@typescript-eslint/visitor-keys@8.77.0",
       "dependsOn": [
         "calm-frames-app@0.1.0|@react-native/eslint-config@0.83.0|eslint-visitor-keys@5.0.1",
-        "calm-frames-app@0.1.0|@typescript-eslint/types@8.70.0"
+        "calm-frames-app@0.1.0|@typescript-eslint/types@8.77.0"
       ]
     },
     {
@@ -45073,7 +45115,7 @@
       "ref": "calm-frames-app@0.1.0|@typescript-eslint/eslint-plugin@6.10.0",
       "dependsOn": [
         "calm-frames-app@0.1.0|@eslint-community/regexpp@4.12.2",
-        "calm-frames-app@0.1.0|@typescript-eslint/parser@8.70.0",
+        "calm-frames-app@0.1.0|@typescript-eslint/parser@8.77.0",
         "calm-frames-app@0.1.0|@typescript-eslint/scope-manager@6.10.0",
         "calm-frames-app@0.1.0|@typescript-eslint/type-utils@6.10.0",
         "calm-frames-app@0.1.0|@typescript-eslint/utils@6.10.0",
@@ -45088,39 +45130,39 @@
       ]
     },
     {
-      "ref": "calm-frames-app@0.1.0|@typescript-eslint/parser@8.70.0",
+      "ref": "calm-frames-app@0.1.0|@typescript-eslint/parser@8.77.0",
       "dependsOn": [
-        "calm-frames-app@0.1.0|@typescript-eslint/parser@8.70.0|@typescript-eslint/scope-manager@8.70.0",
-        "calm-frames-app@0.1.0|@typescript-eslint/parser@8.70.0|@typescript-eslint/visitor-keys@8.70.0",
-        "calm-frames-app@0.1.0|@typescript-eslint/types@8.70.0",
-        "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0",
+        "calm-frames-app@0.1.0|@typescript-eslint/parser@8.77.0|@typescript-eslint/scope-manager@8.77.0",
+        "calm-frames-app@0.1.0|@typescript-eslint/parser@8.77.0|@typescript-eslint/visitor-keys@8.77.0",
+        "calm-frames-app@0.1.0|@typescript-eslint/types@8.77.0",
+        "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0",
         "calm-frames-app@0.1.0|debug@4.4.3",
         "calm-frames-app@0.1.0|eslint@8.57.1",
         "calm-frames-app@0.1.0|typescript@5.8.3"
       ]
     },
     {
-      "ref": "calm-frames-app@0.1.0|@typescript-eslint/parser@8.70.0|@typescript-eslint/scope-manager@8.70.0",
+      "ref": "calm-frames-app@0.1.0|@typescript-eslint/parser@8.77.0|@typescript-eslint/scope-manager@8.77.0",
       "dependsOn": [
-        "calm-frames-app@0.1.0|@typescript-eslint/parser@8.70.0|@typescript-eslint/visitor-keys@8.70.0",
-        "calm-frames-app@0.1.0|@typescript-eslint/types@8.70.0"
+        "calm-frames-app@0.1.0|@typescript-eslint/parser@8.77.0|@typescript-eslint/visitor-keys@8.77.0",
+        "calm-frames-app@0.1.0|@typescript-eslint/types@8.77.0"
       ]
     },
     {
-      "ref": "calm-frames-app@0.1.0|@typescript-eslint/parser@8.70.0|@typescript-eslint/visitor-keys@8.70.0",
+      "ref": "calm-frames-app@0.1.0|@typescript-eslint/parser@8.77.0|@typescript-eslint/visitor-keys@8.77.0",
       "dependsOn": [
-        "calm-frames-app@0.1.0|@typescript-eslint/parser@8.70.0|eslint-visitor-keys@5.0.1",
-        "calm-frames-app@0.1.0|@typescript-eslint/types@8.70.0"
+        "calm-frames-app@0.1.0|@typescript-eslint/parser@8.77.0|eslint-visitor-keys@5.0.1",
+        "calm-frames-app@0.1.0|@typescript-eslint/types@8.77.0"
       ]
     },
     {
-      "ref": "calm-frames-app@0.1.0|@typescript-eslint/parser@8.70.0|eslint-visitor-keys@5.0.1"
+      "ref": "calm-frames-app@0.1.0|@typescript-eslint/parser@8.77.0|eslint-visitor-keys@5.0.1"
     },
     {
-      "ref": "calm-frames-app@0.1.0|@typescript-eslint/project-service@8.70.0",
+      "ref": "calm-frames-app@0.1.0|@typescript-eslint/project-service@8.77.0",
       "dependsOn": [
-        "calm-frames-app@0.1.0|@typescript-eslint/tsconfig-utils@8.70.0",
-        "calm-frames-app@0.1.0|@typescript-eslint/types@8.70.0",
+        "calm-frames-app@0.1.0|@typescript-eslint/tsconfig-utils@8.77.0",
+        "calm-frames-app@0.1.0|@typescript-eslint/types@8.77.0",
         "calm-frames-app@0.1.0|debug@4.4.3",
         "calm-frames-app@0.1.0|typescript@5.8.3"
       ]
@@ -45136,7 +45178,7 @@
       "ref": "calm-frames-app@0.1.0|@typescript-eslint/scope-manager@6.10.0|@typescript-eslint/types@6.10.0"
     },
     {
-      "ref": "calm-frames-app@0.1.0|@typescript-eslint/tsconfig-utils@8.70.0",
+      "ref": "calm-frames-app@0.1.0|@typescript-eslint/tsconfig-utils@8.77.0",
       "dependsOn": [
         "calm-frames-app@0.1.0|typescript@5.8.3"
       ]
@@ -45167,53 +45209,54 @@
       ]
     },
     {
-      "ref": "calm-frames-app@0.1.0|@typescript-eslint/types@8.70.0"
+      "ref": "calm-frames-app@0.1.0|@typescript-eslint/types@8.77.0"
     },
     {
-      "ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0",
+      "ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0",
       "dependsOn": [
-        "calm-frames-app@0.1.0|@typescript-eslint/project-service@8.70.0",
-        "calm-frames-app@0.1.0|@typescript-eslint/tsconfig-utils@8.70.0",
-        "calm-frames-app@0.1.0|@typescript-eslint/types@8.70.0",
-        "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0|@typescript-eslint/visitor-keys@8.70.0",
-        "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0|minimatch@10.2.6",
-        "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0|semver@7.8.6",
-        "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0|ts-api-utils@2.5.0",
+        "calm-frames-app@0.1.0|@typescript-eslint/project-service@8.77.0",
+        "calm-frames-app@0.1.0|@typescript-eslint/tsconfig-utils@8.77.0",
+        "calm-frames-app@0.1.0|@typescript-eslint/types@8.77.0",
+        "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|@typescript-eslint/visitor-keys@8.77.0",
+        "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|minimatch@11.0.28",
+        "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|semver@7.8.6",
+        "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|ts-api-utils@2.5.0",
         "calm-frames-app@0.1.0|debug@4.4.3",
         "calm-frames-app@0.1.0|tinyglobby@0.2.17",
         "calm-frames-app@0.1.0|typescript@5.8.3"
       ]
     },
     {
-      "ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0|@typescript-eslint/visitor-keys@8.70.0",
+      "ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|@typescript-eslint/visitor-keys@8.77.0",
       "dependsOn": [
-        "calm-frames-app@0.1.0|@typescript-eslint/types@8.70.0",
-        "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0|eslint-visitor-keys@5.0.1"
+        "calm-frames-app@0.1.0|@typescript-eslint/types@8.77.0",
+        "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|eslint-visitor-keys@5.0.1"
       ]
     },
     {
-      "ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0|balanced-match@4.0.4"
+      "ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|balanced-match@4.0.4"
     },
     {
-      "ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0|brace-expansion@5.0.12",
+      "ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|brace-expansion@5.1.6",
       "dependsOn": [
-        "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0|balanced-match@4.0.4"
+        "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|balanced-match@4.0.4"
       ]
     },
     {
-      "ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0|eslint-visitor-keys@5.0.1"
+      "ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|eslint-visitor-keys@5.0.1"
     },
     {
-      "ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0|minimatch@10.2.6",
+      "ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|minimatch@11.0.28",
       "dependsOn": [
-        "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0|brace-expansion@5.0.12"
+        "calm-frames-app@0.1.0|@isaacs/nonrecursive-glob-match@1.1.13",
+        "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|brace-expansion@5.1.6"
       ]
     },
     {
-      "ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0|semver@7.8.6"
+      "ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|semver@7.8.6"
     },
     {
-      "ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0|ts-api-utils@2.5.0",
+      "ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|ts-api-utils@2.5.0",
       "dependsOn": [
         "calm-frames-app@0.1.0|typescript@5.8.3"
       ]
@@ -46296,34 +46339,34 @@
       "ref": "calm-frames-app@0.1.0|eslint-plugin-jest@29.16.6",
       "dependsOn": [
         "calm-frames-app@0.1.0|@typescript-eslint/eslint-plugin@6.10.0",
-        "calm-frames-app@0.1.0|eslint-plugin-jest@29.16.6|@typescript-eslint/utils@8.70.0",
+        "calm-frames-app@0.1.0|eslint-plugin-jest@29.16.6|@typescript-eslint/utils@8.77.0",
         "calm-frames-app@0.1.0|eslint@8.57.1",
         "calm-frames-app@0.1.0|jest@29.7.0",
         "calm-frames-app@0.1.0|typescript@5.8.3"
       ]
     },
     {
-      "ref": "calm-frames-app@0.1.0|eslint-plugin-jest@29.16.6|@typescript-eslint/scope-manager@8.70.0",
+      "ref": "calm-frames-app@0.1.0|eslint-plugin-jest@29.16.6|@typescript-eslint/scope-manager@8.77.0",
       "dependsOn": [
-        "calm-frames-app@0.1.0|@typescript-eslint/types@8.70.0",
-        "calm-frames-app@0.1.0|eslint-plugin-jest@29.16.6|@typescript-eslint/visitor-keys@8.70.0"
+        "calm-frames-app@0.1.0|@typescript-eslint/types@8.77.0",
+        "calm-frames-app@0.1.0|eslint-plugin-jest@29.16.6|@typescript-eslint/visitor-keys@8.77.0"
       ]
     },
     {
-      "ref": "calm-frames-app@0.1.0|eslint-plugin-jest@29.16.6|@typescript-eslint/utils@8.70.0",
+      "ref": "calm-frames-app@0.1.0|eslint-plugin-jest@29.16.6|@typescript-eslint/utils@8.77.0",
       "dependsOn": [
         "calm-frames-app@0.1.0|@eslint-community/eslint-utils@4.10.1",
-        "calm-frames-app@0.1.0|@typescript-eslint/types@8.70.0",
-        "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.70.0",
-        "calm-frames-app@0.1.0|eslint-plugin-jest@29.16.6|@typescript-eslint/scope-manager@8.70.0",
+        "calm-frames-app@0.1.0|@typescript-eslint/types@8.77.0",
+        "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0",
+        "calm-frames-app@0.1.0|eslint-plugin-jest@29.16.6|@typescript-eslint/scope-manager@8.77.0",
         "calm-frames-app@0.1.0|eslint@8.57.1",
         "calm-frames-app@0.1.0|typescript@5.8.3"
       ]
     },
     {
-      "ref": "calm-frames-app@0.1.0|eslint-plugin-jest@29.16.6|@typescript-eslint/visitor-keys@8.70.0",
+      "ref": "calm-frames-app@0.1.0|eslint-plugin-jest@29.16.6|@typescript-eslint/visitor-keys@8.77.0",
       "dependsOn": [
-        "calm-frames-app@0.1.0|@typescript-eslint/types@8.70.0",
+        "calm-frames-app@0.1.0|@typescript-eslint/types@8.77.0",
         "calm-frames-app@0.1.0|eslint-plugin-jest@29.16.6|eslint-visitor-keys@5.0.1"
       ]
     },

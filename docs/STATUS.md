@@ -3,8 +3,9 @@ profile name differs from the requested profile. Signed, numbers-only tests
 cover the title list, registry and playback guard. No new device or media review.
 
 **December 27 dependency candidate.** The [updated locks](SECURITY.md#december-27-lock-review)
-replace the withdrawn PyAV release and remove the current critical npm finding
-within declared ranges. Audit still fails. The October device evidence applies
+replace the withdrawn PyAV release and resolve the critical `cross-spawn`
+finding and the lint parser's `minimatch` findings. Audit still fails on CSS
+dependencies and pinned `semver` consumers. The October device evidence applies
 only to the earlier lock.
 
 **October 27 dependency closure:** original item 12 is complete and merged in

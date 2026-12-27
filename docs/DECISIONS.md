@@ -2990,3 +2990,11 @@ Pin PyAV 18.1.1 in the analyzer and the ingest image after the publisher
 withdrew 18.1.0. Regenerate the ingest hashes and inventory. Preserve historical
 measurements with their original versions. The [two fixture comparisons](SECURITY.md#december-27-lock-review)
 cover 64 frames on Linux x86-64. The new packages still need release validation.
+
+## December 27, 2026. Update the lint parser within React Native's range
+
+TypeScript ESLint 8.70.0 held its glob matcher on a vulnerable major. Update the
+development tools together to 8.77.0 so the parser can select Minimatch 11.0.28.
+Keep the app's older plugin and the SDK graph intact. The cost is an additional
+development dependency and a fresh inventory. The [remaining audit findings](SECURITY.md#december-27-lock-review)
+still block acceptance.

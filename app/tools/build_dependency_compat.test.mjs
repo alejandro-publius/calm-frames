@@ -136,17 +136,41 @@ test('the installed API Extractor retains exact names and matches bundled packag
   assert.equal(Collector._resolveBundledPackagePatterns([], undefined).size, 0);
 });
 
-test('the Minimatch 3 backport leaves the TypeScript consumer on its modern major', () => {
+const rnLintRequire = createRequire(join(app, 'node_modules/@react-native/eslint-config/package.json'));
+
+test('API Extractor and the React Native lint parser keep their reviewed Minimatch versions', () => {
   assert.equal(extractorRequire('minimatch/package.json').version, '3.1.5');
-  const typescriptRequire = createRequire(join(app,
-    'node_modules/@typescript-eslint/typescript-estree/package.json'));
-  assert.equal(typescriptRequire('minimatch/package.json').version, '10.2.6');
+  const appRequire = createRequire(join(app, 'package.json'));
+  assert.equal(appRequire('@typescript-eslint/eslint-plugin/package.json').version, '6.10.0');
+  assert.equal(rnLintRequire('@typescript-eslint/eslint-plugin/package.json').version, '8.77.0');
+  const parserRequire = createRequire(rnLintRequire.resolve('@typescript-eslint/parser'));
+  const estreeRequire = createRequire(parserRequire.resolve('@typescript-eslint/typescript-estree'));
+  assert.equal(estreeRequire('minimatch/package.json').version, '11.0.28');
   const lock = JSON.parse(readFileSync(join(app, 'package-lock.json'), 'utf8'));
   for (const [path, item] of Object.entries(lock.packages)) {
     if (path.endsWith('node_modules/minimatch') && item.version.startsWith('3.')) {
       assert.equal(item.version, '3.1.5', path);
     }
   }
+});
+
+test('the React Native lint parser grants a default project only to matching files', t => {
+  const root = fixture(t);
+  const parser = rnLintRequire('@typescript-eslint/parser');
+  t.after(() => parser.clearCaches());
+  const parse = name => {
+    const filePath = join(root, name);
+    const code = 'export const count: number = 1;';
+    writeFileSync(filePath, code);
+    return parser.parseForESLint(code, {
+      filePath,
+      tsconfigRootDir: root,
+      projectService: { allowDefaultProject: ['*.config.ts'] },
+    });
+  };
+  const { services } = parse('settings.config.ts');
+  assert.ok(services.program.getSourceFile(join(root, 'settings.config.ts')));
+  assert.throws(() => parse('settings.ts'), /does not match 'settings\.ts'/);
 });
 
 const schemaRequire = createRequire(join(app,

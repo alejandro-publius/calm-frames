@@ -427,20 +427,34 @@ equivalence on other codecs or devices. Earlier release records describe the
 older decoder. Check the new ARM64 build and repeat native validation before
 releasing this candidate.
 
-The lock updates `cross-spawn`, `ws`, `joi`, `fast-xml-parser`, `terser` and
-compatible copies of `semver`. The manifest, SDK versions and audit policy are
-unchanged. **Audit still fails.** The remaining affected dependencies have
-no reported fix inside these consumers' declared ranges.
+The app lock updates `cross-spawn`, `ws`, `joi`, `fast-xml-parser`, `terser` and
+compatible copies of `semver`. React Native's lint configuration permits
+TypeScript ESLint 8.77.0, whose parser can use Minimatch 11.0.28. The app's
+separate TypeScript ESLint plugin stays on 6.10.0 and API Extractor keeps Minimatch 3.1.5.
+The [host checks](../app/tools/build_dependency_compat.test.mjs) exercise
+both matching and excluded files through the installed parser.
+App lint diagnostics were unchanged. `npm ls --all --package-lock-only`
+still reports the existing peer and missing dependency problems. In particular,
+the app's plugin expects a v6 parser and Jest's lint plugin expects a v8 plugin.
+
+**Audit still fails.** The [December scan](../results/audit-2026-12-27.json)
+reports <!--n results/audit-2026-12-27.json:published.npm_advisories_total -->10<!--/n--> npm advisory IDs across
+<!--n results/audit-2026-12-27.json:published.npm_packages_with_advisories -->14<!--/n--> package names including affected consumers.
+Of those, <!--n results/audit-2026-12-27.json:published.npm_high -->2<!--/n--> are high severity
+(`domutils` and its consumer `css-select`) and
+<!--n results/audit-2026-12-27.json:published.npm_critical -->0<!--/n--> are critical.
+Neither Python input reported advisories. The table shows which dependencies
+still lack a fix within their installed consumer's range.
 
 | Consumer | Constraint on the affected dependency |
 |---|---|
 | Amazon React Native SVG via `css-select` | `css-what ^6.1.0` and `domutils ^3.0.1` |
-| TypeScript ESLint's `typescript-estree` | `minimatch ^10.2.2` |
 | Kepler CLI platform, Reanimated and Worklets | Exact `semver` pins of `7.7.1` or `7.7.2` |
 | API Extractor and Rushstack core | `semver ~7.5.4` |
 
 Run `make audit-check` in a disposable checkout for the current registry
-result. It rewrites the report below. No exception was added. Before release,
+result. It rewrites the October report below. The app manifest, SDK versions
+and exception policy are unchanged. No exception was added. Before release,
 repeat the [exact-lock native checks](checklist12-dependencies-2026-10-27.md#native-closure)
 for this graph, including both package inventories and the Release walkthrough.
 
@@ -506,7 +520,7 @@ regenerated reproducibly so CI can diff them:
 | File | What it covers | Components |
 |---|---|---|
 | `docs/SBOM.ingest.cdx.json` | the Python packages in the ingest container | <!--n results/sbom.json:published.ingest_components -->12<!--/n--> |
-| `docs/SBOM.app.cdx.json` | what the Vega app is built from | <!--n results/sbom.json:published.app_components -->931<!--/n--> |
+| `docs/SBOM.app.cdx.json` | what the Vega app is built from | <!--n results/sbom.json:published.app_components -->932<!--/n--> |
 | `docs/SBOM.cdk.cdx.json` | what synthesizes and deploys the stack | <!--n results/sbom.json:published.cdk_components -->5<!--/n--> |
 
 What they do not cover: the Debian packages apt installs inside the image.

@@ -1,0 +1,172 @@
+{
+  "generated_utc": "2026-12-27T22:26:33Z",
+  "python": {
+    "ran": true,
+    "sources": [
+      {
+        "name": "ingest container",
+        "path": "pipeline/infra/ingest/requirements.txt",
+        "ran": true,
+        "packages_audited": 12,
+        "findings": []
+      },
+      {
+        "name": "cdk",
+        "path": "pipeline/infra/requirements.txt",
+        "ran": true,
+        "packages_audited": 13,
+        "findings": []
+      }
+    ]
+  },
+  "npm": {
+    "ran": true,
+    "totals": {
+      "info": 0,
+      "low": 0,
+      "moderate": 12,
+      "high": 2,
+      "critical": 0,
+      "total": 14
+    },
+    "findings": [
+      {
+        "package": "@amazon-devices/kepler-cli-platform",
+        "severity": "moderate",
+        "direct": true,
+        "ids": [],
+        "fix_available": true
+      },
+      {
+        "package": "@amazon-devices/react-native-kepler",
+        "severity": "moderate",
+        "direct": true,
+        "ids": [],
+        "fix_available": true
+      },
+      {
+        "package": "@amazon-devices/react-native-reanimated",
+        "severity": "moderate",
+        "direct": true,
+        "ids": [],
+        "fix_available": true
+      },
+      {
+        "package": "@amazon-devices/react-native-svg",
+        "severity": "moderate",
+        "direct": true,
+        "ids": [],
+        "fix_available": true
+      },
+      {
+        "package": "@amazon-devices/react-native-worklets",
+        "severity": "moderate",
+        "direct": true,
+        "ids": [],
+        "fix_available": true
+      },
+      {
+        "package": "@microsoft/api-extractor",
+        "severity": "moderate",
+        "direct": false,
+        "ids": [],
+        "fix_available": true
+      },
+      {
+        "package": "@microsoft/api-extractor-model",
+        "severity": "moderate",
+        "direct": false,
+        "ids": [],
+        "fix_available": true
+      },
+      {
+        "package": "@rushstack/node-core-library",
+        "severity": "moderate",
+        "direct": false,
+        "ids": [],
+        "fix_available": true
+      },
+      {
+        "package": "@rushstack/terminal",
+        "severity": "moderate",
+        "direct": false,
+        "ids": [],
+        "fix_available": true
+      },
+      {
+        "package": "@rushstack/ts-command-line",
+        "severity": "moderate",
+        "direct": false,
+        "ids": [],
+        "fix_available": true
+      },
+      {
+        "package": "css-select",
+        "severity": "high",
+        "direct": false,
+        "ids": [],
+        "fix_available": true
+      },
+      {
+        "package": "css-what",
+        "severity": "moderate",
+        "direct": false,
+        "ids": [
+          "1252497",
+          "1252498",
+          "1252499"
+        ],
+        "fix_available": true
+      },
+      {
+        "package": "domutils",
+        "severity": "high",
+        "direct": false,
+        "ids": [
+          "1254456",
+          "1254457",
+          "1254458",
+          "1254459",
+          "1254460",
+          "1254538"
+        ],
+        "fix_available": true
+      },
+      {
+        "package": "semver",
+        "severity": "moderate",
+        "direct": false,
+        "ids": [
+          "1253088"
+        ],
+        "fix_available": true
+      }
+    ]
+  },
+  "published": {
+    "python_packages_with_advisories": 0,
+    "npm_packages_with_advisories": 14,
+    "npm_advisories_total": 10,
+    "npm_critical": 0,
+    "npm_high": 2,
+    "exception_groups": 0,
+    "exceptions_in_the_shipped_bundle": 0
+  },
+  "statement": "pip-audit and npm audit over the scanned project dependencies. Findings, exception coverage and expired reviews are recorded below. Nonempty problems block audit acceptance; listing a finding does not waive it.",
+  "problems": [
+    "npm: @amazon-devices/kepler-cli-platform (moderate) has no exception",
+    "npm: @amazon-devices/react-native-kepler (moderate) has no exception",
+    "npm: @amazon-devices/react-native-reanimated (moderate) has no exception",
+    "npm: @amazon-devices/react-native-svg (moderate) has no exception",
+    "npm: @amazon-devices/react-native-worklets (moderate) has no exception",
+    "npm: @microsoft/api-extractor (moderate) has no exception",
+    "npm: @microsoft/api-extractor-model (moderate) has no exception",
+    "npm: @rushstack/node-core-library (moderate) has no exception",
+    "npm: @rushstack/terminal (moderate) has no exception",
+    "npm: @rushstack/ts-command-line (moderate) has no exception",
+    "npm: css-select (high) has no exception",
+    "npm: css-what (moderate) has no exception",
+    "npm: domutils (high) has no exception",
+    "npm: semver (moderate) has no exception"
+  ]
+}
