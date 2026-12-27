@@ -616,7 +616,10 @@ def verify_title(
         # prepared under a different rule set. The legacy extra-cautious
         # preset is a WCAG analysis with different room settings.
         spec = PRESET_SPECS.get(preset)
-        profile_ok = spec is not None and source_map.profile == spec.profile
+        profile_ok = spec is not None and (
+            source_map.has_app_profile(spec.profile) if playback_compatible
+            else source_map.profile == spec.profile
+        )
         report.add(
             f"map_profile:{preset}",
             profile_ok,
@@ -1028,7 +1031,7 @@ def verify_title(
             flat, flat_detail = still_is_flat(layout.still_path)
             with TemporaryDirectory() as folder:
                 expected = Path(folder) / "card.png"
-                make_neutral_still(expected, width=probe.width, height=probe.height)
+                make_neutral_still(expected, width=probe.width, height=probe.height, rgb=NEUTRAL_STILL_RGB)
                 matches = sha256_file(layout.still_path) == sha256_file(expected)
         except (OSError, PipelineError) as exc:
             flat, matches, flat_detail = False, False, {"error": str(exc)}
