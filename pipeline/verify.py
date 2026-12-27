@@ -1030,9 +1030,9 @@ def verify_title(
         try:
             flat, flat_detail = still_is_flat(layout.still_path)
             with TemporaryDirectory() as folder:
-                expected = Path(folder) / "card.png"
-                make_neutral_still(expected, width=probe.width, height=probe.height, rgb=NEUTRAL_STILL_RGB)
-                matches = sha256_file(layout.still_path) == sha256_file(expected)
+                expected_card = Path(folder) / "card.png"
+                make_neutral_still(expected_card, width=probe.width, height=probe.height, rgb=NEUTRAL_STILL_RGB)
+                matches = sha256_file(layout.still_path) == sha256_file(expected_card)
         except (OSError, PipelineError) as exc:
             flat, matches, flat_detail = False, False, {"error": str(exc)}
         verified_card = declaration_ok and flat and matches
