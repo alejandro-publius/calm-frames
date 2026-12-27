@@ -2983,3 +2983,10 @@ Use the existing consumer ranges for [the lock update](SECURITY.md#december-27-l
 This clears the critical spawn finding without overriding SDK pins or changing
 the audit policy. The remaining findings still block Audit. The cost is a fresh
 inventory, host checks and another exact-lock native review before release.
+
+## December 27, 2026. Replace a withdrawn decoder build
+
+Pin PyAV 18.1.1 in the analyzer and the ingest image after the publisher
+withdrew 18.1.0. Regenerate the ingest hashes and inventory. Preserve historical
+measurements with their original versions. The [two fixture comparisons](SECURITY.md#december-27-lock-review)
+cover 64 frames on Linux x86-64. The new packages still need release validation.

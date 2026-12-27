@@ -412,6 +412,21 @@ that were read, who accepted it, why, and the date it has to be looked at again.
 
 ### December 27 lock review
 
+The analyzer and ingest image use [PyAV 18.1.1](https://pypi.org/project/av/18.1.1/).
+PyPI [withdrew 18.1.0](https://pypi.org/pypi/av/18.1.0/json) for a decoder
+defect involving custom audio channel layouts. A dependency audit alone did
+not surface the withdrawal. The [ingest lock](../pipeline/infra/ingest/requirements.txt)
+pins the replacement artifacts by hash. The other eleven ingest packages keep
+their previous pins.
+
+On Linux x86-64, the application's frame reader produced the same RGB bytes,
+timestamps and repeat markers under both versions for all 40 MP4 and 24
+Theora frames in the two [non-flashing fixtures](../flashmap/tests/fixtures/).
+The decoder and inventory tests passed. This limited check does not establish
+equivalence on other codecs or devices. Earlier release records describe the
+older decoder. Check the new ARM64 build and repeat native validation before
+releasing this candidate.
+
 The lock updates `cross-spawn`, `ws`, `joi`, `fast-xml-parser`, `terser` and
 compatible copies of `semver`. The manifest, SDK versions and audit policy are
 unchanged. **Audit still fails.** The remaining affected dependencies have
