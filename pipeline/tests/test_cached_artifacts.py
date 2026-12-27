@@ -87,7 +87,10 @@ def test_unchanged_checked_outputs_preserve_a_work_free_restart(cached_title, ff
 
 
 @needs_ffmpeg
-def test_historical_report_cache_regenerates_only_verification(tmp_path, analyzer, keypair, monkeypatch):
+@pytest.mark.parametrize("old_key", ["report_representation", "analysis_profiles"])
+def test_historical_report_cache_regenerates_only_verification(
+    tmp_path, analyzer, keypair, monkeypatch, old_key
+):
     from pipeline import ingest
     from pipeline.hashing import sha256_file
 
@@ -98,7 +101,7 @@ def test_historical_report_cache_regenerates_only_verification(tmp_path, analyze
     fingerprint, verify = ingest.fingerprint, ingest.verify_title
     def historical_fingerprint(value):
         if isinstance(value, dict) and value.get("step") == "verify":
-            value = {**value, "in": {k: v for k, v in value["in"].items() if k != "report_representation"}}
+            value = {**value, "in": {k: v for k, v in value["in"].items() if k != old_key}}
         return fingerprint(value)
     def historical_verify(*args, **kwargs):
         report = verify(*args, **kwargs)

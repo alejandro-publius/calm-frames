@@ -41,7 +41,7 @@ change an accepted map could suppress covers. Signatures protect that record,
 not the completeness of detection.
 
 Every map is signed with Ed25519 over the canonical bytes of the document with
-the signature block removed, and the app checks four things before it will show
+the signature block removed, and the app checks five things before it will show
 a title in kid mode. Each one has a name, a message a parent can read, and a
 test:
 
@@ -52,6 +52,11 @@ test:
   invalidates it. That is `bad-signature`.
 - **bound to this file.** The map records the SHA-256 of the video it describes.
   A real map for a different title is `wrong-file`.
+- **prepared under the requested profile.** Even a valid signature on a map for
+  the same video can describe a different rule set. A missing or mismatched
+  profile name is `wrong-profile`. The pipeline also checks the requested
+  analysis profile and rechecks older verdicts once. The name alone does
+  not prove that room settings or detection thresholds were correct.
 - **recent enough.** A map older than ninety days is `stale`, because the
   analyzer and the thresholds move.
 

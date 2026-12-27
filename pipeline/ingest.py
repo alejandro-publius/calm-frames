@@ -58,7 +58,7 @@ from .catalog import (
 )
 from .durable import atomic_write_bytes, exclusive_lock, sync_files
 from .ffmpegtool import require_tools
-from .flashmap_adapter import FlashmapAdapter, iter_presets, tail_to_hold_ms
+from .flashmap_adapter import PRESET_SPECS, FlashmapAdapter, iter_presets, tail_to_hold_ms
 from .hashing import fingerprint, sha256_file
 from .hideplan import (
     APP_PLAYBACK_MAPS,
@@ -786,6 +786,8 @@ def _prepare(
         # Re-run verification once for historical path-bearing reports without
         # invalidating signed maps, renders or any other preparation step.
         "report_representation": "portable-media-id-v1",
+        # Recheck earlier verdicts against the requested analysis profiles.
+        "analysis_profiles": {name: PRESET_SPECS[name].profile for name in presets},
         "presets": presets,
         "pub": options.pub,
         "public_key_bytes": sha256_file(options.pub) if options.pub and Path(options.pub).is_file() else None,
@@ -798,8 +800,7 @@ def _prepare(
         },
     }
     if entry.notes["cover_still_from"] == STILL_FROM_NEUTRAL_CARD:
-        # Recheck the earlier flatness-only verdict once. Titles with a
-        # sampled cover keep their existing verification cache.
+        # Only fallback covers depend on this configured colour.
         verify_payload["neutral_card_rgb"] = list(NEUTRAL_STILL_RGB)
     parents = {
         name: steps.identities[name]

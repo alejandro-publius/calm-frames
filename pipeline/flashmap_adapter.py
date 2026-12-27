@@ -456,7 +456,7 @@ class FlashmapAdapter:
                 f"{EXIT_NOTHING_FLAGGED} means nothing was over the thresholds "
                 f"and exit {EXIT_SOMETHING_FLAGGED} means something was."
             )
-        if doc.profile and doc.profile != preset.profile:
+        if doc.profile != preset.profile:
             raise FlashmapFailed(
                 f"map at {out_path} says profile {doc.profile!r}, preset "
                 f"{profile!r} asked for {preset.profile!r}"

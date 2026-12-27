@@ -179,6 +179,21 @@ class TestARenditionWithAViolation:
 
 
 class TestATamperedMap:
+    @pytest.mark.parametrize("profile", ["broadcast", None])
+    def test_even_a_valid_signature_cannot_replace_the_requested_profile(self, built, keypair, profile):
+        from pipeline.registry import load_private_key, sign_document, write_registry
+
+        private, _ = keypair
+        path = built["layout"].map_path("wcag")
+        data = json.loads(path.read_text())
+        data["profile"]["name"] = profile
+        write_registry(sign_document(data, load_private_key(private)), path)
+        report = run_verify(built)
+        assert check_named(report, "map_signature:wcag").passed
+        assert check_named(report, "map_hash:wcag").passed
+        assert "map_profile:wcag" in failed_names(report)
+        assert not report.passed
+
     def test_removing_a_flagged_span_from_a_signed_map_is_caught(self, built):
         layout = built["layout"]
         data = json.loads(layout.map_path("wcag").read_text())

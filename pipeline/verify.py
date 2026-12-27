@@ -55,7 +55,14 @@ from .catalog import (
     write_entry,
 )
 from .durable import atomic_write_text
-from .flashmap_adapter import PATTERN, FlashmapAdapter, FlashMapDoc, MapFormatError, load_map
+from .flashmap_adapter import (
+    PATTERN,
+    PRESET_SPECS,
+    FlashmapAdapter,
+    FlashMapDoc,
+    MapFormatError,
+    load_map,
+)
 from .hashing import sha256_file
 from .hideplan import (
     APP_PLAYBACK_MAPS,
@@ -604,6 +611,18 @@ def verify_title(
                  f"{(result.stderr or result.stdout).strip()[-400:]}"),
                 returncode=result.returncode,
             )
+
+        # A correctly signed map for this exact file may still have been
+        # prepared under a different rule set. The legacy extra-cautious
+        # preset is a WCAG analysis with different room settings.
+        spec = PRESET_SPECS.get(preset)
+        profile_ok = spec is not None and source_map.profile == spec.profile
+        report.add(
+            f"map_profile:{preset}",
+            profile_ok,
+            f"{prefix}map uses the requested rule set" if profile_ok else
+            f"{prefix}map does not declare the requested rule set",
+        )
 
         # 6a. The stored plan is the plan this map produces.
         try:
