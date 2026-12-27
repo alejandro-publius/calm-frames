@@ -2968,6 +2968,15 @@ findings; keep the policy unchanged. Require exact-lock native verification
 before merging or closing item 12. No paid service or device action.
 See [the review and evidence](checklist12-dependencies-2026-10-27.md).
 
+## December 27, 2026. Match each requested profile to its signed map
+
+A valid WCAG map copied into the broadcast slot used to verify twice. Check
+the signed `profile.name` for every request, even on a signature cache hit.
+Standalone `verifyFlashMap` accepts either supported name unless the caller
+supplies `expectedProfile`. This checks the signer's label only. It cannot
+establish how the analysis ran. The cost is a name comparison per check and
+rejection of maps with missing or unsupported profile names.
+
 ## December 27, 2026. Update dependencies inside the declared ranges
 
 Use the existing consumer ranges for [the lock update](SECURITY.md#december-27-lock-review).

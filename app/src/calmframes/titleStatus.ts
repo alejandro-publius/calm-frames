@@ -75,7 +75,7 @@ export interface CheckedTitle {
 }
 
 export interface CheckTitleOptions
-  extends Omit<VerifyMapOptions, 'expectedSha256'> {
+  extends Omit<VerifyMapOptions, 'expectedSha256' | 'expectedProfile'> {
   settings: HouseholdSettings;
 }
 
@@ -98,6 +98,7 @@ export function checkTitle(
     const verdict = verifyFlashMap(text, {
       publicKeyBase64: options.publicKeyBase64,
       expectedSha256: title.sha256,
+      expectedProfile: profile,
       nowMs: options.nowMs,
       maxAgeMs: options.maxAgeMs,
     });
@@ -117,7 +118,7 @@ export function checkTitle(
       };
     }
     verified.push(verdict.map);
-    verifiedProfiles.push(profile);
+    verifiedProfiles.push(verdict.map.profileName);
   }
 
   const roomCovered = verified.every((map) =>

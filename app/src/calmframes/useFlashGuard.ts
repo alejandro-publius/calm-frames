@@ -309,6 +309,7 @@ export function useFlashGuard(options: FlashGuardOptions): FlashGuardState {
         const verdict = verifyFlashMap(text ?? null, {
           publicKeyBase64,
           expectedSha256,
+          expectedProfile: profile,
           nowMs: nowMs(),
           maxAgeMs: maxMapAgeMs,
         });

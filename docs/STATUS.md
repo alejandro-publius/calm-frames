@@ -1,3 +1,7 @@
+**December 27 profile binding.** The app and hook now reject maps whose signed
+profile name differs from the requested profile. Signed, numbers-only tests
+cover the title list, registry and playback guard. No new device or media review.
+
 **December 27 dependency candidate.** The [updated lock](SECURITY.md#december-27-lock-review)
 removes the current critical npm finding within declared ranges. Audit still
 fails. The October device evidence applies only to the earlier lock.
