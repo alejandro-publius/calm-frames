@@ -87,7 +87,7 @@ def test_unchanged_checked_outputs_preserve_a_work_free_restart(cached_title, ff
 
 
 @needs_ffmpeg
-@pytest.mark.parametrize("old_key", ["report_representation", "analysis_profiles"])
+@pytest.mark.parametrize("old_key", ["report_representation", "analysis_profiles", "app_profile_field"])
 def test_historical_report_cache_regenerates_only_verification(
     tmp_path, analyzer, keypair, monkeypatch, old_key
 ):
@@ -97,6 +97,7 @@ def test_historical_report_cache_regenerates_only_verification(
     private, public = keypair
     source = make_calm_clip(tmp_path / "calm.mp4", seconds=2)
     options = IngestOptions(presets=["wcag"], key=str(private), pub=str(public),
+                            playback_compatible=old_key == "app_profile_field",
                             x264_preset="ultrafast", poster_count=1, bif_interval_ms=3000)
     fingerprint, verify = ingest.fingerprint, ingest.verify_title
     def historical_fingerprint(value):

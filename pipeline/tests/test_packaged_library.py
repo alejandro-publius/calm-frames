@@ -116,12 +116,14 @@ def test_wrong_trusted_signer_and_partial_presets_refuse(ready, tmp_path):
         export(ready)
 
 
-@pytest.mark.parametrize("changed", ["source", "profile"])
+@pytest.mark.parametrize("changed", ["source", "profile", "legacy_profile"])
 def test_valid_signature_does_not_override_required_source_and_profile(ready, changed):
     path = ready.result.layout.map_path("broadcast")
     document = json.loads(path.read_text())
     if changed == "source":
         document["source"]["sha256"] = "0" * 64
+    elif changed == "legacy_profile":
+        document["profile"] = "broadcast"
     else:
         document["profile"]["name"] = "wcag"
     write_registry(sign_document(document, load_private_key(ready.private)), path)
@@ -132,6 +134,23 @@ def test_valid_signature_does_not_override_required_source_and_profile(ready, ch
     receipt_path.write_text(json.dumps(receipt))
     with pytest.raises(packaged.PackagedLibraryError, match="wrong source or profile"):
         export(ready)
+
+
+def test_existing_bundle_requires_the_app_profile_field_even_for_a_signed_map(ready):
+    manifest = export(ready)
+    bundle = ready.output / manifest.pop("bundleId")
+    record = manifest["titles"][0]["maps"]["extra-cautious"]
+    path = bundle / record["path"]
+    document = json.loads(record["text"])
+    document.update(profile=None, preset="wcag")
+    write_registry(sign_document(document, load_private_key(ready.private)), path)
+    # Match the bytes and manifest for a previously prepared legacy bundle.
+    record["text"] = path.read_text()
+    record["sha256"] = manifest["files"][record["path"]] = sha256_file(path)
+    manifest["bundleId"] = packaged.fingerprint(manifest)
+    (bundle / "manifest.json").write_text(packaged._json_text(manifest))
+    with pytest.raises(packaged.PackagedLibraryError, match="another source or profile"):
+        packaged._check_bundle(manifest, bundle)
 
 
 @pytest.mark.parametrize("change", ["module", "manifest", "missing", "bytes", "extra", "symlink", "hardlink"])

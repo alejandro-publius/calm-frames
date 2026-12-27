@@ -18,6 +18,7 @@ from pipeline.hideplan import (
     APP_PLAYBACK_TIMING,
     HidePlan,
     build_app_playback_plan,
+    build_hide_plan,
 )
 from pipeline.ingest import IngestOptions, ingest_title
 from pipeline.local_library import prepare_local_title
@@ -103,6 +104,19 @@ def test_recipe_refuses_missing_or_misidentified_input_maps(damage):
         build_app_playback_plan(documents, source_sha256=SHA, duration_ms=8000, preset="broadcast")
 
 
+@pytest.mark.parametrize("legacy", [
+    {"profile": "wcag"}, {"preset": "wcag"}, {"profile": None, "preset": "wcag"},
+])
+def test_legacy_profile_spellings_are_readable_but_not_playable_in_the_app(legacy):
+    raw = maps()["wcag"].raw
+    del raw["profile"]
+    doc = parse_map({**raw, **legacy})
+    assert doc.profile == "wcag"
+    assert build_hide_plan(doc, source_sha256=SHA, duration_ms=8000).profile == "wcag"
+    with pytest.raises(PipelineError, match="required source-bound"):
+        build_app_playback_plan({"wcag": doc}, source_sha256=SHA, duration_ms=8000, preset="wcag")
+
+
 def test_compatible_ingest_requires_all_profiles_that_will_be_verified(tmp_path):
     with pytest.raises(PipelineError, match="WCAG and Broadcast"):
         ingest_title(tmp_path / "missing.mp4", tmp_path / "work",
@@ -146,6 +160,17 @@ def test_verifier_rejects_changed_recipe_fields_and_unchecked_union_inputs(tmp_p
         assert "plan_matches_map:broadcast" in [c.name for c in report.failures], field
     plan_path.write_text(json.dumps(original))
     assert "playback_recipe_profiles" in [c.name for c in verify(["broadcast"]).failures]
+
+    # The extra-cautious map is signed and packaged, even though its plan
+    # uses the WCAG and Broadcast union. Check its own declaration separately.
+    extra = layout.map_path("extra-cautious")
+    original_map = extra.read_bytes()
+    document = json.loads(original_map)
+    document["profile"] = "wcag"
+    write_registry(sign_document(document, load_private_key(private)), extra)
+    report = verify()
+    assert {c.name for c in report.failures} == {"map_profile:extra-cautious"}
+    extra.write_bytes(original_map)
 
     entry = json.loads(layout.entry_path.read_text())
     entry["notes"]["playback_recipe"] = "unknown"

@@ -55,8 +55,11 @@ test:
 - **prepared under the requested profile.** Even a valid signature on a map for
   the same video can describe a different rule set. A missing or mismatched
   profile name is `wrong-profile`. The pipeline also checks the requested
-  analysis profile and rechecks older verdicts once. The name alone does
-  not prove that room settings or detection thresholds were correct.
+  analysis profile and rechecks older verdicts once. Preparation for the
+  app and both package checks require the same nested `profile.name` the
+  player reads. Legacy spelling remains readable for archival workflows.
+  The name alone does not prove that room settings or detection thresholds
+  were correct.
 - **recent enough.** A map older than ninety days is `stale`, because the
   analyzer and the thresholds move.
 

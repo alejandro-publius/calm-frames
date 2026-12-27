@@ -616,7 +616,10 @@ def verify_title(
         # prepared under a different rule set. The legacy extra-cautious
         # preset is a WCAG analysis with different room settings.
         spec = PRESET_SPECS.get(preset)
-        profile_ok = spec is not None and source_map.profile == spec.profile
+        profile_ok = spec is not None and (
+            source_map.has_app_profile(spec.profile) if playback_compatible
+            else source_map.profile == spec.profile
+        )
         report.add(
             f"map_profile:{preset}",
             profile_ok,

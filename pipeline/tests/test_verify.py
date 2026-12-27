@@ -120,6 +120,17 @@ def check_named(report, name):
 
 
 class TestAGoodTitlePasses:
+    def test_legacy_recipe_still_reads_a_signed_profile_string(self, built, keypair):
+        from pipeline.registry import load_private_key, sign_document, write_registry
+
+        private, _ = keypair
+        path = built["layout"].map_path("wcag")
+        document = json.loads(path.read_text())
+        document["profile"] = "wcag"
+        write_registry(sign_document(document, load_private_key(private)), path)
+        report = run_verify(built, playback_compatible=False)
+        assert report.passed, failed_names(report)
+
     def test_nothing_broken_means_it_passes(self, built, monkeypatch):
         from pipeline.packaged_library import _check_report_privacy
 

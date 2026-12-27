@@ -30,7 +30,7 @@ from . import PipelineError
 from . import local_library as local
 from .catalog import read_entry
 from .ffmpegtool import run_ffmpeg
-from .flashmap_adapter import PRESETS, load_map, parse_map
+from .flashmap_adapter import PRESET_SPECS, PRESETS, load_map, parse_map
 from .hashing import fingerprint, sha256_file
 from .hideplan import APP_PLAYBACK_TIMING, HidePlan, build_app_playback_plan
 from .layout import TitleLayout
@@ -364,7 +364,7 @@ def _title(receipt: dict, root: Path, staged: Path, public, files: dict, reports
         path = _bounded_file(layout.map_path(preset), root, MAX_MAP_BYTES)
         document = load_map(path)
         _check_map_signature(document.raw, public, path)
-        if (document.source_sha256 != sha or document.profile != ("broadcast" if preset == "broadcast" else "wcag")):
+        if document.source_sha256 != sha or not document.has_app_profile(PRESET_SPECS[preset].profile):
             raise PackagedLibraryError("An authenticated map belongs to the wrong source or profile.")
         maps[preset] = document
         relative = f"titles/{sha}/{preset}.json"
@@ -609,7 +609,7 @@ def _check_bundle(manifest: dict, bundle: Path) -> None:
                 raise PackagedLibraryError("Compiled map text differs from the packaged map bytes.")
             document = parse_map(json.loads(mapped["text"]))
             _check_map_signature(document.raw, public, map_path)
-            if document.source_sha256 != sha or document.profile != ("broadcast" if preset == "broadcast" else "wcag"):
+            if document.source_sha256 != sha or not document.has_app_profile(PRESET_SPECS[preset].profile):
                 raise PackagedLibraryError("A packaged map belongs to another source or profile.")
             guard, minimum = TIMING[preset]
             offset = rendition.get("startOffsetMs")

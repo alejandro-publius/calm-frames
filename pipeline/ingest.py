@@ -799,6 +799,9 @@ def _prepare(
             for preset in presets if scene_holds_enabled and options.key
         },
     }
+    if options.playback_compatible:
+        # Recheck earlier app verdicts that accepted legacy profile aliases.
+        verify_payload["app_profile_field"] = "profile.name"
     if entry.notes["cover_still_from"] == STILL_FROM_NEUTRAL_CARD:
         # Only fallback covers depend on this configured colour.
         verify_payload["neutral_card_rgb"] = list(NEUTRAL_STILL_RGB)
