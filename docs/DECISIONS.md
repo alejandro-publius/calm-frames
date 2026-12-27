@@ -2976,3 +2976,36 @@ Standalone `verifyFlashMap` accepts either supported name unless the caller
 supplies `expectedProfile`. This checks the signer's label only. It cannot
 establish how the analysis ran. The cost is a name comparison per check and
 rejection of maps with missing or unsupported profile names.
+
+## December 27, 2026. Update dependencies inside the declared ranges
+
+Use the existing consumer ranges for [the lock update](SECURITY.md#december-27-lock-review).
+This clears the critical spawn finding without overriding SDK pins or changing
+the audit policy. This first pass left findings in Audit. The cost is a fresh
+inventory, host checks and another exact-lock native review before release.
+
+## December 27, 2026. Replace a withdrawn decoder build
+
+Pin PyAV 18.1.1 in the analyzer and the ingest image after the publisher
+withdrew 18.1.0. Regenerate the ingest hashes and inventory. Preserve historical
+measurements with their original versions. The [two fixture comparisons](SECURITY.md#december-27-lock-review)
+cover 64 frames on Linux x86-64. The new packages still need release validation.
+
+## December 27, 2026. Update the lint parser within React Native's range
+
+TypeScript ESLint 8.70.0 held its glob matcher on a vulnerable major. Update the
+development tools together to 8.77.0 so the parser can select Minimatch 11.0.28.
+Keep the app's older plugin and the SDK graph intact. The cost is an additional
+development dependency and a fresh inventory. The first scan still reported
+findings against CSS and SemVer consumers.
+
+## December 27, 2026. Test the SDK consumers outside their pinned ranges
+
+The [host candidate](SECURITY.md#december-27-lock-review) keeps the Amazon
+packages and scopes five SemVer overrides to the locked parent versions.
+Keep the SVG selector's custom adapter API. A direct DOM library upgrade
+lost its default tag guard. A small local package restores that interface
+with the existing DOM model and the current upstream utilities. The cost is
+maintaining the adapter and checking the overrides at every SDK update.
+The native Reanimated manifest still lists the older SemVer. Verify the
+shipped modules and new device packages before release.

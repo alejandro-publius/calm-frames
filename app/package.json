@@ -87,7 +87,10 @@
     "xmldom": "npm:@xmldom/xmldom@~0.8.15",
     "yup": "~1.4.0",
     "decode-uri-component": "file:vendor/decode-uri-component-legacy",
-    "decode-uri-component-modern": "npm:decode-uri-component@0.5.1"
+    "decode-uri-component-modern": "npm:decode-uri-component@0.5.1",
+    "domhandler": "5.0.3",
+    "domutils": "file:vendor/domutils-for-css-select",
+    "domutils-modern": "npm:domutils@4.1.2"
   },
   "devDependencies": {
     "@amazon-devices/kepler-cli-platform": "~0.22.7",
@@ -171,6 +174,28 @@
     "uuid": "11.1.1",
     "react-native-tscodegen-types@0.66.0": {
       "react-native": "$react-native"
+    },
+    "@amazon-devices/kepler-cli-platform@0.22.14": {
+      ".": "$@amazon-devices/kepler-cli-platform",
+      "semver@^7.0.0": "7.8.6"
+    },
+    "@amazon-devices/react-native-reanimated@4.0.1": {
+      ".": "$@amazon-devices/react-native-reanimated",
+      "semver@^7.0.0": "7.8.6"
+    },
+    "@amazon-devices/react-native-worklets@1.0.1": {
+      ".": "$@amazon-devices/react-native-worklets",
+      "semver@^7.0.0": "7.8.6"
+    },
+    "@microsoft/api-extractor@7.47.0": {
+      "semver@^7.0.0": "7.8.6"
+    },
+    "@rushstack/node-core-library@5.4.1": {
+      "semver@^7.0.0": "7.8.6"
+    },
+    "css-select@5.2.2": {
+      "css-what": "8.1.0",
+      "domutils": "$domutils"
     }
   },
   "engines": {
