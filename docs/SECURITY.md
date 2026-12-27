@@ -410,10 +410,29 @@ that every finding is either fixed or written down, in
 `scripts/audit_exceptions.toml`, with the packages it covers, the advisory ids
 that were read, who accepted it, why, and the date it has to be looked at again.
 
-### Current cloud candidate audit, October 27
+### December 27 lock review
 
-The current [audit report](../results/audit.json) scans the locked app tree and
-both ingest and CDK requirement files. All scanners completed with no findings.
+The lock updates `cross-spawn`, `ws`, `joi`, `fast-xml-parser`, `terser` and
+compatible copies of `semver`. The manifest, SDK versions and audit policy are
+unchanged. **Audit still fails.** The remaining affected dependencies have
+no reported fix inside these consumers' declared ranges.
+
+| Consumer | Constraint on the affected dependency |
+|---|---|
+| Amazon React Native SVG via `css-select` | `css-what ^6.1.0` and `domutils ^3.0.1` |
+| TypeScript ESLint's `typescript-estree` | `minimatch ^10.2.2` |
+| Kepler CLI platform, Reanimated and Worklets | Exact `semver` pins of `7.7.1` or `7.7.2` |
+| API Extractor and Rushstack core | `semver ~7.5.4` |
+
+Run `make audit-check` in a disposable checkout for the current registry
+result. It rewrites the report below. No exception was added. Before release,
+repeat the [exact-lock native checks](checklist12-dependencies-2026-10-27.md#native-closure)
+for this graph, including both package inventories and the Release walkthrough.
+
+### October 27 cloud candidate audit
+
+The [October audit report](../results/audit.json) covers that day's locked app
+tree and both ingest and CDK requirement files. All scanners completed with no findings.
 The [bounded dependency change](checklist12-dependencies-2026-10-27.md) removes
 the unused React Native 0.60 host graph through one codegen dependency override.
 The app's React Native, Amazon SDK packages and native system bundles retain
@@ -423,10 +442,10 @@ Amazon-certified migration or a new native package inventory.
 The three old exception groups have been retired because no finding remains
 for them to cover. No acceptance or review date was renewed. The unchanged
 Audit policy still rejects any new unreviewed finding or scanner failure.
-Exact candidate Debug/Release verification remains outstanding while the Mac
-is offline; checklist item 12 is not closed.
+The [October native checks](checklist12-dependencies-2026-10-27.md#native-closure)
+later closed that review on its exact lock.
 
-| Scope | Current scanner result |
+| Scope | October scanner result |
 |---|---|
 | Python packages with findings in the scanned sources | <!--n results/audit.json:published.python_packages_with_advisories -->0<!--/n--> |
 | npm packages with findings, including propagated findings | <!--n results/audit.json:published.npm_packages_with_advisories -->0<!--/n--> |

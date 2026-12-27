@@ -15,7 +15,7 @@
     "SBOM.app.cdx.json": {
       "spec_version": "1.6",
       "components": 931,
-      "bytes": 1600880
+      "bytes": 1600886
     }
   },
   "published": {

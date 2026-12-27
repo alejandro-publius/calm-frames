@@ -27,7 +27,7 @@ test('codegen shares the exact app RN while the obsolete host toolchain is absen
     .filter(([path]) => path.endsWith('node_modules/' + name)).map(([, entry]) => entry.version);
   assert.deepEqual(versions('react-native'), ['0.83.0']);
   assert.deepEqual(versions('react-devtools-core'), ['6.1.5']);
-  assert.deepEqual(versions('ws').sort(), ['6.2.6', '7.5.13']);
+  assert.deepEqual(versions('ws').sort(), ['6.2.9', '7.5.16']);
   const obsolete = ['metro-inspector-proxy', 'sane', 'fbjs', 'fbjs-scripts', 'isomorphic-fetch',
     'os-locale', 'external-editor', 'xcode'];
   for (const name of obsolete) {

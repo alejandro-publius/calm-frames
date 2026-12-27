@@ -2967,3 +2967,10 @@ Preserve Jest notifications explicitly. Retire only exceptions with no remaining
 findings; keep the policy unchanged. Require exact-lock native verification
 before merging or closing item 12. No paid service or device action.
 See [the review and evidence](checklist12-dependencies-2026-10-27.md).
+
+## December 27, 2026. Update dependencies inside the declared ranges
+
+Use the existing consumer ranges for [the lock update](SECURITY.md#december-27-lock-review).
+This clears the critical spawn finding without overriding SDK pins or changing
+the audit policy. The remaining findings still block Audit. The cost is a fresh
+inventory, host checks and another exact-lock native review before release.

@@ -1,3 +1,7 @@
+**December 27 dependency candidate.** The [updated lock](SECURITY.md#december-27-lock-review)
+removes the current critical npm finding within declared ranges. Audit still
+fails. The October device evidence applies only to the earlier lock.
+
 **October 27 dependency closure:** original item 12 is complete and merged in
 [PR 21](https://github.com/alejandro-publius/calm-frames/pull/21).
 Exact-lock Debug and Release builds, shipped inventories and actual read-only

@@ -8,12 +8,27 @@ import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
-
-const file = fileURLToPath(import.meta.url);
 import { legacyConsumer } from './legacy_consumer.mjs';
 
-if (legacyConsumer('node_modules/fbjs-scripts')) {
+const file = fileURLToPath(import.meta.url);
 const app = dirname(dirname(file));
+
+// The retired FBJS graph below no longer exercises either installed major.
+for (const [consumer, version] of [['npm-run-all', '6.0.10'], ['eslint', '7.1.2']]) {
+  test(`${consumer} resolves the reviewed cross-spawn and keeps literal arguments`, () => {
+    const fromConsumer = createRequire(join(app, 'node_modules', consumer, 'package.json'));
+    assert.equal(fromConsumer('cross-spawn/package.json').version, version);
+    const args = ['two words', 'with "quotes"', 'back\\slash'];
+    const result = fromConsumer('cross-spawn').sync(process.execPath,
+      ['-e', 'process.stdout.write(JSON.stringify(process.argv.slice(1)))', ...args],
+      { encoding: 'utf8', timeout: 3000 });
+    assert.ifError(result.error);
+    assert.equal(result.status, 0, result.stderr);
+    assert.deepEqual(JSON.parse(result.stdout), args);
+  });
+}
+
+if (legacyConsumer('node_modules/fbjs-scripts')) {
 const fbEntry = join(app, 'node_modules/fbjs-scripts/gulp/check-dependencies.js');
 const fbRequire = createRequire(fbEntry);
 const localeRequire = createRequire(join(app, 'node_modules/os-locale/index.js'));
