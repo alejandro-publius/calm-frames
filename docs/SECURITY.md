@@ -65,6 +65,16 @@ What this does not defend against: someone who can run code on the device, or
 who holds the signing key. The key is why docs/SECURITY.md spends most of its
 length on where the key lives.
 
+### Fallback cover
+
+If every frame is inside a flagged interval, the pipeline generates a dark
+grey card. A uniform source frame can pass a flatness check. Verification
+also requires the declared colour, a null source time and a byte match to a
+fresh PNG at the source dimensions using the configured RGB value (40, 40, 40).
+A different FFmpeg build can encode identical pixels differently. Regenerate
+the card and verify it on the same toolchain before publishing. A successful
+check only establishes the expected fallback image.
+
 ### Hostile media
 
 A video file is the largest piece of attacker controlled input this project

@@ -797,6 +797,10 @@ def _prepare(
             for preset in presets if scene_holds_enabled and options.key
         },
     }
+    if entry.notes["cover_still_from"] == STILL_FROM_NEUTRAL_CARD:
+        # Recheck the earlier flatness-only verdict once. Titles with a
+        # sampled cover keep their existing verification cache.
+        verify_payload["neutral_card_rgb"] = list(NEUTRAL_STILL_RGB)
     parents = {
         name: steps.identities[name]
         for name in steps.identities

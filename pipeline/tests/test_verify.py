@@ -19,7 +19,7 @@ from pipeline.catalog import STATUS_FAILED, kid_mode_titles, read_entry
 from pipeline.flashmap_adapter import FlashmapAdapter, parse_map
 from pipeline.hideplan import CoverInterval
 from pipeline.ingest import IngestOptions, ingest_title
-from pipeline.render import still_is_flat
+from pipeline.render import make_neutral_still, still_is_flat
 from pipeline.verify import (
     OUTCOME_COVER_PROVEN_DRAWN,
     OUTCOME_FAILED,
@@ -807,6 +807,25 @@ class TestATitleThatFlashesEndToEnd:
         check = [c for c in report.checks if c.name == "cover_still_calm"][0]
         assert check.passed
         assert check.data["still_from"] == "neutral-card"
+
+    @pytest.mark.parametrize("change", ["other_grey", "smaller", "declaration", "source_time"])
+    def test_one_flat_colour_is_insufficient_for_a_neutral_cover(self, flagged_throughout, change):
+        layout = flagged_throughout["layout"]
+        manifest = json.loads(layout.still_manifest_path.read_text())
+        if change == "other_grey":
+            # Same shape, different pixels. Keep the original manifest.
+            make_neutral_still(layout.still_path, width=320, height=180, rgb=(80, 80, 80))
+        elif change == "smaller":
+            make_neutral_still(layout.still_path, width=64, height=48)
+        elif change == "declaration":
+            manifest["neutral_rgb"] = [80, 80, 80]
+        else:
+            manifest["time_ms"] = 1000
+        layout.still_manifest_path.write_text(json.dumps(manifest))
+        assert still_is_flat(layout.still_path)[0]  # Every substitute passes the old check.
+        report = run_verify(flagged_throughout)
+        assert not report.passed
+        assert "cover_still_calm" in failed_names(report)
 
 
 class TestACoverStillThatCannotBeChecked:
