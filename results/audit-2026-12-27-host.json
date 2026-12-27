@@ -1,0 +1,45 @@
+{
+  "generated_utc": "2026-12-27T23:07:38Z",
+  "python": {
+    "ran": true,
+    "sources": [
+      {
+        "name": "ingest container",
+        "path": "pipeline/infra/ingest/requirements.txt",
+        "ran": true,
+        "packages_audited": 12,
+        "findings": []
+      },
+      {
+        "name": "cdk",
+        "path": "pipeline/infra/requirements.txt",
+        "ran": true,
+        "packages_audited": 13,
+        "findings": []
+      }
+    ]
+  },
+  "npm": {
+    "ran": true,
+    "totals": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "findings": []
+  },
+  "published": {
+    "python_packages_with_advisories": 0,
+    "npm_packages_with_advisories": 0,
+    "npm_advisories_total": 0,
+    "npm_critical": 0,
+    "npm_high": 0,
+    "exception_groups": 0,
+    "exceptions_in_the_shipped_bundle": 0
+  },
+  "statement": "pip-audit and npm audit over the scanned project dependencies. Findings, exception coverage and expired reviews are recorded below. Nonempty problems block audit acceptance; listing a finding does not waive it.",
+  "problems": []
+}

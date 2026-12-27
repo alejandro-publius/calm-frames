@@ -457,26 +457,48 @@ App lint diagnostics were unchanged. `npm ls --all --package-lock-only`
 still reports the existing peer and missing dependency problems. In particular,
 the app's plugin expects a v6 parser and Jest's lint plugin expects a v8 plugin.
 
-**Audit still fails.** The [December scan](../results/audit-2026-12-27.json)
-reports <!--n results/audit-2026-12-27.json:published.npm_advisories_total -->10<!--/n--> npm advisory IDs across
-<!--n results/audit-2026-12-27.json:published.npm_packages_with_advisories -->14<!--/n--> package names including affected consumers.
-Of those, <!--n results/audit-2026-12-27.json:published.npm_high -->2<!--/n--> are high severity
+The first [within-range scan](../results/audit-2026-12-27.json) still reported
+<!--n results/audit-2026-12-27.json:published.npm_advisories_total -->10<!--/n--> npm advisory IDs across
+<!--n results/audit-2026-12-27.json:published.npm_packages_with_advisories -->14<!--/n--> affected package names.
+Of those, <!--n results/audit-2026-12-27.json:published.npm_high -->2<!--/n--> were high severity
 (`domutils` and its consumer `css-select`) and
-<!--n results/audit-2026-12-27.json:published.npm_critical -->0<!--/n--> are critical.
-Neither Python input reported advisories. The table shows which dependencies
-still lack a fix within their installed consumer's range.
+<!--n results/audit-2026-12-27.json:published.npm_critical -->0<!--/n--> were critical.
 
-| Consumer | Constraint on the affected dependency |
-|---|---|
-| Amazon React Native SVG via `css-select` | `css-what ^6.1.0` and `domutils ^3.0.1` |
-| Kepler CLI platform, Reanimated and Worklets | Exact `semver` pins of `7.7.1` or `7.7.2` |
-| API Extractor and Rushstack core | `semver ~7.5.4` |
+**Host audit.** The [second scan](../results/audit-2026-12-27-host.json) found
+<!--n results/audit-2026-12-27-host.json:published.npm_advisories_total -->0<!--/n--> npm advisory IDs and
+<!--n results/audit-2026-12-27-host.json:published.python_packages_with_advisories -->0<!--/n--> affected packages in the two Python inputs.
+No exception changed. This candidate goes outside the ranges below. The SDK
+packages keep their versions. Review these overrides at each SDK update.
+
+| Consumer | Original request | Host replacement |
+|---|---|---|
+| Amazon React Native SVG via `css-select@5.2.2` | `css-what ^6.1.0` and `domutils ^3.0.1` | `css-what@8.1.0` and [a local adapter](../app/vendor/domutils-for-css-select/README.md) over `domutils@4.1.2` |
+| Kepler CLI platform, Reanimated and Worklets | Exact `semver` pins of `7.7.1` or `7.7.2` | `7.8.6` for the three locked parents |
+| API Extractor and Rushstack core | `semver ~7.5.4` | `7.8.6` for the two locked parents |
+
+A direct upgrade of `domutils` passed the audit but broke the default
+selector. It no longer exported `isTag`. The [SVG checks](../app/tools/svg_selector.test.mjs)
+exercise the installed Amazon XML parser, style application and the default
+selector in Node and Kepler Metro. The inventory identifies the registry
+release separately from the adapter. npm audit does not review local code.
+The [version checks](../app/tools/semver_consumers.test.mjs) exercise the
+Kepler CLI, Worklets compatibility and declaration metadata. Older SemVer
+majors stay in place for tools that request them. Run both from `app/` with
+the SDK's Node 22.14 or newer 22.x and the normal module loader.
+
+    npm ci --ignore-scripts
+    node --test tools/semver_consumers.test.mjs tools/svg_selector.test.mjs
+
+**Release still needs native evidence.** Reanimated's SDK manifest at
+`SystemModules/amzn__react-native-reanimated-4.private.modules.txt` still
+names `semver_7.7.2`. The host lock cannot tell us which code is present
+on a device. Resolve that inventory with the SDK owner. Before release,
+repeat the [exact-lock native checks](checklist12-dependencies-2026-10-27.md#native-closure),
+including both package inventories, applicable license notices and the
+Release walkthrough. The October records apply only to their original lock.
 
 Run `make audit-check` in a disposable checkout for the current registry
-result. It rewrites the October report below. The app manifest, SDK versions
-and exception policy are unchanged. No exception was added. Before release,
-repeat the [exact-lock native checks](checklist12-dependencies-2026-10-27.md#native-closure)
-for this graph, including both package inventories and the Release walkthrough.
+result. It rewrites the October audit report below.
 
 ### October 27 cloud candidate audit
 
@@ -540,7 +562,7 @@ regenerated reproducibly so CI can diff them:
 | File | What it covers | Components |
 |---|---|---|
 | `docs/SBOM.ingest.cdx.json` | the Python packages in the ingest container | <!--n results/sbom.json:published.ingest_components -->12<!--/n--> |
-| `docs/SBOM.app.cdx.json` | what the Vega app is built from | <!--n results/sbom.json:published.app_components -->932<!--/n--> |
+| `docs/SBOM.app.cdx.json` | top-level entries in the Vega app bill | <!--n results/sbom.json:published.app_components -->933<!--/n--> |
 | `docs/SBOM.cdk.cdx.json` | what synthesizes and deploys the stack | <!--n results/sbom.json:published.cdk_components -->5<!--/n--> |
 
 What they do not cover: the Debian packages apt installs inside the image.

@@ -3,10 +3,10 @@ profile name differs from the requested profile. Signed, numbers-only tests
 cover the title list, registry and playback guard. No new device or media review.
 
 **December 27 dependency candidate.** The [updated locks](SECURITY.md#december-27-lock-review)
-replace the withdrawn PyAV release and resolve the critical `cross-spawn`
-finding and the lint parser's `minimatch` findings. Audit still fails on CSS
-dependencies and pinned `semver` consumers. The October device evidence applies
-only to the earlier lock.
+replace the withdrawn PyAV release. The [host audit](../results/audit-2026-12-27-host.json)
+reported no findings after a scoped SVG adapter and five SemVer overrides.
+Reanimated's native manifest still names the older SemVer. Verify both new
+packages on the target platform. The October evidence covers the earlier lock.
 
 **October 27 dependency closure:** original item 12 is complete and merged in
 [PR 21](https://github.com/alejandro-publius/calm-frames/pull/21).

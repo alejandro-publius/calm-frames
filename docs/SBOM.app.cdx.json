@@ -1092,42 +1092,6 @@
           "name": "cdx:npm:package:path",
           "value": "node_modules/@amazon-devices/react-native-reanimated"
         }
-      ],
-      "components": [
-        {
-          "type": "library",
-          "name": "semver",
-          "version": "7.7.2",
-          "bom-ref": "calm-frames-app@0.1.0|@amazon-devices/react-native-reanimated@4.0.1|semver@7.7.2",
-          "licenses": [
-            {
-              "license": {
-                "id": "ISC",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/semver@7.7.2",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/semver/-/semver-7.7.2.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "445d05c3eacee4031ff4c0326915c8e005745258f994c1ea571c5d4a08956e2c52097a049a65ff8e4d02b89c38fb74aaae860ef55a1487e1dcb898afbed25e98"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/@amazon-devices/react-native-reanimated/node_modules/semver"
-            }
-          ]
-        }
       ]
     },
     {
@@ -1441,42 +1405,6 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/@amazon-devices/react-native-worklets"
-        }
-      ],
-      "components": [
-        {
-          "type": "library",
-          "name": "semver",
-          "version": "7.7.2",
-          "bom-ref": "calm-frames-app@0.1.0|@amazon-devices/react-native-worklets@1.0.1|semver@7.7.2",
-          "licenses": [
-            {
-              "license": {
-                "id": "ISC",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/semver@7.7.2",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/semver/-/semver-7.7.2.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "445d05c3eacee4031ff4c0326915c8e005745258f994c1ea571c5d4a08956e2c52097a049a65ff8e4d02b89c38fb74aaae860ef55a1487e1dcb898afbed25e98"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/@amazon-devices/react-native-worklets/node_modules/semver"
-            }
-          ]
         }
       ]
     },
@@ -5806,6 +5734,28 @@
     },
     {
       "type": "library",
+      "name": "domutils-for-css-select",
+      "group": "@calm-frames",
+      "version": "0.1.0",
+      "bom-ref": "calm-frames-app@0.1.0|@calm-frames/domutils-for-css-select@0.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "acknowledgement": "declared"
+          }
+        }
+      ],
+      "purl": "pkg:npm/%40calm-frames/domutils-for-css-select@0.1.0",
+      "properties": [
+        {
+          "name": "cdx:npm:package:path",
+          "value": "node_modules/domutils"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "name": "image-size-legacy",
       "group": "@calm-frames",
       "version": "0.1.0",
@@ -7559,74 +7509,6 @@
       "components": [
         {
           "type": "library",
-          "name": "lru-cache",
-          "version": "6.0.0",
-          "bom-ref": "calm-frames-app@0.1.0|@microsoft/api-extractor@7.47.0|lru-cache@6.0.0",
-          "licenses": [
-            {
-              "license": {
-                "id": "ISC",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/lru-cache@6.0.0",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/lru-cache/-/lru-cache-6.0.0.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "268e9d274e029928eece7c09492de951e5a677f1f47df4e59175e0c198be7aad540a6a90c0287e78bb183980b063df758b615a878875044302c78a938466ec88"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/@microsoft/api-extractor/node_modules/lru-cache"
-            }
-          ]
-        },
-        {
-          "type": "library",
-          "name": "semver",
-          "version": "7.5.4",
-          "bom-ref": "calm-frames-app@0.1.0|@microsoft/api-extractor@7.47.0|semver@7.5.4",
-          "licenses": [
-            {
-              "license": {
-                "id": "ISC",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/semver@7.5.4",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/semver/-/semver-7.5.4.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "d5b09211257a3effa2db51efa71a770f1fa9483f2520fb7cb958d1af1014b7f9dbb3061cfad2ba6366ed8942e3778f9f9ead793d7fa7a900c2ece7eded693070"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/@microsoft/api-extractor/node_modules/semver"
-            }
-          ]
-        },
-        {
-          "type": "library",
           "name": "typescript",
           "version": "5.4.2",
           "bom-ref": "calm-frames-app@0.1.0|@microsoft/api-extractor@7.47.0|typescript@5.4.2",
@@ -7656,40 +7538,6 @@
             {
               "name": "cdx:npm:package:path",
               "value": "node_modules/@microsoft/api-extractor/node_modules/typescript"
-            }
-          ]
-        },
-        {
-          "type": "library",
-          "name": "yallist",
-          "version": "4.0.0",
-          "bom-ref": "calm-frames-app@0.1.0|@microsoft/api-extractor@7.47.0|yallist@4.0.0",
-          "licenses": [
-            {
-              "license": {
-                "id": "ISC",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/yallist@4.0.0",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/yallist/-/yallist-4.0.0.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "df074689d672ab93c1d3ce172c44b94e9392440df08d7025216321ba6da445cbffe354a7d9e990d1dc9c416e2e6572de8f02af83a12cbdb76554bf8560472dec"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/@microsoft/api-extractor/node_modules/yallist"
             }
           ]
         }
@@ -10004,108 +9852,6 @@
             {
               "name": "cdx:npm:package:path",
               "value": "node_modules/@rushstack/node-core-library/node_modules/fs-extra"
-            }
-          ]
-        },
-        {
-          "type": "library",
-          "name": "lru-cache",
-          "version": "6.0.0",
-          "bom-ref": "calm-frames-app@0.1.0|@rushstack/node-core-library@5.4.1|lru-cache@6.0.0",
-          "licenses": [
-            {
-              "license": {
-                "id": "ISC",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/lru-cache@6.0.0",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/lru-cache/-/lru-cache-6.0.0.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "268e9d274e029928eece7c09492de951e5a677f1f47df4e59175e0c198be7aad540a6a90c0287e78bb183980b063df758b615a878875044302c78a938466ec88"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/@rushstack/node-core-library/node_modules/lru-cache"
-            }
-          ]
-        },
-        {
-          "type": "library",
-          "name": "semver",
-          "version": "7.5.4",
-          "bom-ref": "calm-frames-app@0.1.0|@rushstack/node-core-library@5.4.1|semver@7.5.4",
-          "licenses": [
-            {
-              "license": {
-                "id": "ISC",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/semver@7.5.4",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/semver/-/semver-7.5.4.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "d5b09211257a3effa2db51efa71a770f1fa9483f2520fb7cb958d1af1014b7f9dbb3061cfad2ba6366ed8942e3778f9f9ead793d7fa7a900c2ece7eded693070"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/@rushstack/node-core-library/node_modules/semver"
-            }
-          ]
-        },
-        {
-          "type": "library",
-          "name": "yallist",
-          "version": "4.0.0",
-          "bom-ref": "calm-frames-app@0.1.0|@rushstack/node-core-library@5.4.1|yallist@4.0.0",
-          "licenses": [
-            {
-              "license": {
-                "id": "ISC",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/yallist@4.0.0",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/yallist/-/yallist-4.0.0.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "df074689d672ab93c1d3ce172c44b94e9392440df08d7025216321ba6da445cbffe354a7d9e990d1dc9c416e2e6572de8f02af83a12cbdb76554bf8560472dec"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/@rushstack/node-core-library/node_modules/yallist"
             }
           ]
         }
@@ -12623,44 +12369,6 @@
             {
               "name": "cdx:npm:package:path",
               "value": "node_modules/@typescript-eslint/typescript-estree/node_modules/minimatch"
-            }
-          ]
-        },
-        {
-          "type": "library",
-          "name": "semver",
-          "version": "7.8.6",
-          "bom-ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|semver@7.8.6",
-          "licenses": [
-            {
-              "license": {
-                "id": "ISC",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/semver@7.8.6",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "f65a52494e0c972de6aedaeec0bb3578b2bafa0cdbcea78117044d8c88c4fbd2ee0e959d61cb6b4254377a3d489608bb8249e9b134673e82cff03a421ea1c827"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:development",
-              "value": "true"
-            },
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/@typescript-eslint/typescript-estree/node_modules/semver"
             }
           ]
         },
@@ -17185,8 +16893,8 @@
     {
       "type": "library",
       "name": "css-what",
-      "version": "6.2.2",
-      "bom-ref": "calm-frames-app@0.1.0|css-what@6.2.2",
+      "version": "8.1.0",
+      "bom-ref": "calm-frames-app@0.1.0|css-what@8.1.0",
       "licenses": [
         {
           "license": {
@@ -17195,15 +16903,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/css-what@6.2.2",
+      "purl": "pkg:npm/css-what@8.1.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/css-what/-/css-what-6.2.2.tgz",
+          "url": "https://registry.npmjs.org/css-what/-/css-what-8.1.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "bbf3b7bf06e9b7384cb372f57d013cd9948b1d041fb68e60c99cf0b5e54813279a63915ced1e1d6a917f06f46849815ea9f064e26d15d5569fab93e3bf6e70bc"
+              "content": "3fb54cab6eb937cf9081bf28e9d3e9c8682ae283daf242da2ca39a750bdae5393e2703c02d7461f5322a3775389a8c57248505acc15b82a83d0f9e05b96a4681"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -17995,8 +17703,8 @@
     {
       "type": "library",
       "name": "dom-serializer",
-      "version": "2.0.0",
-      "bom-ref": "calm-frames-app@0.1.0|dom-serializer@2.0.0",
+      "version": "3.2.0",
+      "bom-ref": "calm-frames-app@0.1.0|dom-serializer@3.2.0",
       "licenses": [
         {
           "license": {
@@ -18005,15 +17713,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/dom-serializer@2.0.0",
+      "purl": "pkg:npm/dom-serializer@3.2.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/dom-serializer/-/dom-serializer-2.0.0.tgz",
+          "url": "https://registry.npmjs.org/dom-serializer/-/dom-serializer-3.2.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "c08900af28aab7f9d5e4440aa90a68dd24e848e57d2740e76c9ab02bb5affd3adcf76cc801867816532ef893c55b50df185b7cd594c21a00c469b7df5de2f226"
+              "content": "a92c32db00480c011c12502b748be8d9321aadf589bb22abb663453d0e3797700378476f5f14dc9a314a6fe5f0fb5af2a250133102c2b1e7159f2a539c57872a"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -18023,6 +17731,76 @@
         {
           "name": "cdx:npm:package:path",
           "value": "node_modules/dom-serializer"
+        }
+      ],
+      "components": [
+        {
+          "type": "library",
+          "name": "domelementtype",
+          "version": "3.0.0",
+          "bom-ref": "calm-frames-app@0.1.0|dom-serializer@3.2.0|domelementtype@3.0.0",
+          "licenses": [
+            {
+              "license": {
+                "id": "BSD-2-Clause",
+                "acknowledgement": "declared"
+              }
+            }
+          ],
+          "purl": "pkg:npm/domelementtype@3.0.0",
+          "externalReferences": [
+            {
+              "url": "https://registry.npmjs.org/domelementtype/-/domelementtype-3.0.0.tgz",
+              "type": "distribution",
+              "hashes": [
+                {
+                  "alg": "SHA-512",
+                  "content": "ba609089dde329b0e6563c7c8c6696eee532926e031147b2576d613f134ca369d5f79e438544e1c2ac8e203b6b79ea4fdf5865f385fb1b953d65fb16bc80773e"
+                }
+              ],
+              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:npm:package:path",
+              "value": "node_modules/dom-serializer/node_modules/domelementtype"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "name": "domhandler",
+          "version": "6.0.1",
+          "bom-ref": "calm-frames-app@0.1.0|dom-serializer@3.2.0|domhandler@6.0.1",
+          "licenses": [
+            {
+              "license": {
+                "id": "BSD-2-Clause",
+                "acknowledgement": "declared"
+              }
+            }
+          ],
+          "purl": "pkg:npm/domhandler@6.0.1",
+          "externalReferences": [
+            {
+              "url": "https://registry.npmjs.org/domhandler/-/domhandler-6.0.1.tgz",
+              "type": "distribution",
+              "hashes": [
+                {
+                  "alg": "SHA-512",
+                  "content": "818cefb4cef666dc503b44f4e3c91de875926db18234e5307277d0d3572a209e17d8860a1451d9e662afad01137055f1b1139b66e94368a9b2fff47b4cfb6c06"
+                }
+              ],
+              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:npm:package:path",
+              "value": "node_modules/dom-serializer/node_modules/domhandler"
+            }
+          ]
         }
       ]
     },
@@ -18097,8 +17875,8 @@
     {
       "type": "library",
       "name": "domutils",
-      "version": "3.2.2",
-      "bom-ref": "calm-frames-app@0.1.0|domutils@3.2.2",
+      "version": "4.1.2",
+      "bom-ref": "calm-frames-app@0.1.0|domutils@4.1.2",
       "licenses": [
         {
           "license": {
@@ -18107,15 +17885,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/domutils@3.2.2",
+      "purl": "pkg:npm/domutils@4.1.2",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/domutils/-/domutils-3.2.2.tgz",
+          "url": "https://registry.npmjs.org/domutils/-/domutils-4.1.2.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "ea464ac946a3943baa9472955f5c3b832b258fd30f217cc8162cffac6bb7e6e0b5c0c8be90c850c06865e25b7dba70bd55bf4836763d677fd9037f8584048b6b"
+              "content": "a1282b2a1f4a686cb102c2524e1424b268001310b51fea67b3a8e247adca62c8663883bde8be66b7bed1c1c8ec553f52c911ff0328cb395a8e44ae3d1d0f9702"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -18124,7 +17902,77 @@
       "properties": [
         {
           "name": "cdx:npm:package:path",
-          "value": "node_modules/domutils"
+          "value": "node_modules/domutils-modern"
+        }
+      ],
+      "components": [
+        {
+          "type": "library",
+          "name": "domelementtype",
+          "version": "3.0.0",
+          "bom-ref": "calm-frames-app@0.1.0|domutils@4.1.2|domelementtype@3.0.0",
+          "licenses": [
+            {
+              "license": {
+                "id": "BSD-2-Clause",
+                "acknowledgement": "declared"
+              }
+            }
+          ],
+          "purl": "pkg:npm/domelementtype@3.0.0",
+          "externalReferences": [
+            {
+              "url": "https://registry.npmjs.org/domelementtype/-/domelementtype-3.0.0.tgz",
+              "type": "distribution",
+              "hashes": [
+                {
+                  "alg": "SHA-512",
+                  "content": "ba609089dde329b0e6563c7c8c6696eee532926e031147b2576d613f134ca369d5f79e438544e1c2ac8e203b6b79ea4fdf5865f385fb1b953d65fb16bc80773e"
+                }
+              ],
+              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:npm:package:path",
+              "value": "node_modules/domutils-modern/node_modules/domelementtype"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "name": "domhandler",
+          "version": "6.0.1",
+          "bom-ref": "calm-frames-app@0.1.0|domutils@4.1.2|domhandler@6.0.1",
+          "licenses": [
+            {
+              "license": {
+                "id": "BSD-2-Clause",
+                "acknowledgement": "declared"
+              }
+            }
+          ],
+          "purl": "pkg:npm/domhandler@6.0.1",
+          "externalReferences": [
+            {
+              "url": "https://registry.npmjs.org/domhandler/-/domhandler-6.0.1.tgz",
+              "type": "distribution",
+              "hashes": [
+                {
+                  "alg": "SHA-512",
+                  "content": "818cefb4cef666dc503b44f4e3c91de875926db18234e5307277d0d3572a209e17d8860a1451d9e662afad01137055f1b1139b66e94368a9b2fff47b4cfb6c06"
+                }
+              ],
+              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
+            }
+          ],
+          "properties": [
+            {
+              "name": "cdx:npm:package:path",
+              "value": "node_modules/domutils-modern/node_modules/domhandler"
+            }
+          ]
         }
       ]
     },
@@ -18381,8 +18229,8 @@
     {
       "type": "library",
       "name": "entities",
-      "version": "4.5.0",
-      "bom-ref": "calm-frames-app@0.1.0|entities@4.5.0",
+      "version": "9.0.0",
+      "bom-ref": "calm-frames-app@0.1.0|entities@9.0.0",
       "licenses": [
         {
           "license": {
@@ -18391,15 +18239,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/entities@4.5.0",
+      "purl": "pkg:npm/entities@9.0.0",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/entities/-/entities-4.5.0.tgz",
+          "url": "https://registry.npmjs.org/entities/-/entities-9.0.0.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "5748631f87463e1f40a39a74328458e8156ab700a3873eaf2392d3f00279e47fb883dff8bdb1f1d48e787d2d17b9c94b8431c0acf40288c8c3c6368bf1f3f187"
+              "content": "a0914d0c98379133f0003d5c367dbe5a652ae30168a34f67a5cdd875fd43ec40f8b264625abb0a9da2f1ca4ad35a0c8611cbac73cecfe5dc650257a897d92992"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -36899,8 +36747,8 @@
     {
       "type": "library",
       "name": "semver",
-      "version": "7.7.1",
-      "bom-ref": "calm-frames-app@0.1.0|semver@7.7.1",
+      "version": "7.8.6",
+      "bom-ref": "calm-frames-app@0.1.0|semver@7.8.6",
       "licenses": [
         {
           "license": {
@@ -36909,15 +36757,15 @@
           }
         }
       ],
-      "purl": "pkg:npm/semver@7.7.1",
+      "purl": "pkg:npm/semver@7.8.6",
       "externalReferences": [
         {
-          "url": "https://registry.npmjs.org/semver/-/semver-7.7.1.tgz",
+          "url": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
           "type": "distribution",
           "hashes": [
             {
               "alg": "SHA-512",
-              "content": "865abcb407e7d26ffad69e0155170fcc81abe8b2a2330a3854ce9d1a2ea9b78a9c46498dcd3716aba782123121faa5e390c0ef3e53851521b0423a046ba83230"
+              "content": "f65a52494e0c972de6aedaeec0bb3578b2bafa0cdbcea78117044d8c88c4fbd2ee0e959d61cb6b4254377a3d489608bb8249e9b134673e82cff03a421ea1c827"
             }
           ],
           "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
@@ -40142,44 +39990,6 @@
       "components": [
         {
           "type": "library",
-          "name": "semver",
-          "version": "7.8.6",
-          "bom-ref": "calm-frames-app@0.1.0|ts-jest@29.4.12|semver@7.8.6",
-          "licenses": [
-            {
-              "license": {
-                "id": "ISC",
-                "acknowledgement": "declared"
-              }
-            }
-          ],
-          "purl": "pkg:npm/semver@7.8.6",
-          "externalReferences": [
-            {
-              "url": "https://registry.npmjs.org/semver/-/semver-7.8.6.tgz",
-              "type": "distribution",
-              "hashes": [
-                {
-                  "alg": "SHA-512",
-                  "content": "f65a52494e0c972de6aedaeec0bb3578b2bafa0cdbcea78117044d8c88c4fbd2ee0e959d61cb6b4254377a3d489608bb8249e9b134673e82cff03a421ea1c827"
-                }
-              ],
-              "comment": "as detected from npm-ls property \"resolved\" and property \"integrity\""
-            }
-          ],
-          "properties": [
-            {
-              "name": "cdx:npm:package:development",
-              "value": "true"
-            },
-            {
-              "name": "cdx:npm:package:path",
-              "value": "node_modules/ts-jest/node_modules/semver"
-            }
-          ]
-        },
-        {
-          "type": "library",
           "name": "type-fest",
           "version": "4.41.0",
           "bom-ref": "calm-frames-app@0.1.0|ts-jest@29.4.12|type-fest@4.41.0",
@@ -42520,6 +42330,7 @@
         "calm-frames-app@0.1.0|@babel/core@7.29.7",
         "calm-frames-app@0.1.0|@babel/runtime@7.29.7",
         "calm-frames-app@0.1.0|@calm-frames/decode-uri-component-legacy@0.1.0",
+        "calm-frames-app@0.1.0|@calm-frames/domutils-for-css-select@0.1.0",
         "calm-frames-app@0.1.0|@calm-frames/image-size-legacy@0.1.0",
         "calm-frames-app@0.1.0|@jest/globals@29.7.0",
         "calm-frames-app@0.1.0|@react-native-community/cli@20.2.0",
@@ -42545,6 +42356,8 @@
         "calm-frames-app@0.1.0|babel-plugin-transform-remove-console@6.9.4",
         "calm-frames-app@0.1.0|base-64@1.0.0",
         "calm-frames-app@0.1.0|decode-uri-component@0.5.1",
+        "calm-frames-app@0.1.0|domhandler@5.0.3",
+        "calm-frames-app@0.1.0|domutils@4.1.2",
         "calm-frames-app@0.1.0|eslint-config-prettier@6.15.0",
         "calm-frames-app@0.1.0|eslint-plugin-simple-import-sort@5.0.3",
         "calm-frames-app@0.1.0|eslint@8.57.1",
@@ -42591,7 +42404,7 @@
         "calm-frames-app@0.1.0|lodash@4.18.1",
         "calm-frames-app@0.1.0|ora@3.4.0",
         "calm-frames-app@0.1.0|react-native@0.83.0",
-        "calm-frames-app@0.1.0|semver@7.7.1",
+        "calm-frames-app@0.1.0|semver@7.8.6",
         "calm-frames-app@0.1.0|shelljs@0.8.5"
       ]
     },
@@ -42638,7 +42451,7 @@
       "ref": "calm-frames-app@0.1.0|@amazon-devices/kepler-module-manifest-builder@0.1.16",
       "dependsOn": [
         "calm-frames-app@0.1.0|lodash@4.18.1",
-        "calm-frames-app@0.1.0|semver@7.7.1",
+        "calm-frames-app@0.1.0|semver@7.8.6",
         "calm-frames-app@0.1.0|toml@5.0.1",
         "calm-frames-app@0.1.0|yargs@17.7.3"
       ]
@@ -42816,7 +42629,7 @@
         "calm-frames-app@0.1.0|react@19.2.0",
         "calm-frames-app@0.1.0|regenerator-runtime@0.13.11",
         "calm-frames-app@0.1.0|scheduler@0.27.0",
-        "calm-frames-app@0.1.0|semver@7.7.1",
+        "calm-frames-app@0.1.0|semver@7.8.6",
         "calm-frames-app@0.1.0|stacktrace-parser@0.1.11",
         "calm-frames-app@0.1.0|whatwg-fetch@3.6.20",
         "calm-frames-app@0.1.0|ws@7.5.16",
@@ -42842,16 +42655,13 @@
       "ref": "calm-frames-app@0.1.0|@amazon-devices/react-native-reanimated@4.0.1",
       "dependsOn": [
         "calm-frames-app@0.1.0|@amazon-devices/react-native-kepler@4.0.1",
-        "calm-frames-app@0.1.0|@amazon-devices/react-native-reanimated@4.0.1|semver@7.7.2",
         "calm-frames-app@0.1.0|@amazon-devices/react-native-worklets@1.0.1",
         "calm-frames-app@0.1.0|@babel/core@7.29.7",
         "calm-frames-app@0.1.0|react-native-is-edge-to-edge@1.3.1",
         "calm-frames-app@0.1.0|react-native@0.83.0",
-        "calm-frames-app@0.1.0|react@19.2.0"
+        "calm-frames-app@0.1.0|react@19.2.0",
+        "calm-frames-app@0.1.0|semver@7.8.6"
       ]
-    },
-    {
-      "ref": "calm-frames-app@0.1.0|@amazon-devices/react-native-reanimated@4.0.1|semver@7.7.2"
     },
     {
       "ref": "calm-frames-app@0.1.0|@amazon-devices/react-native-safe-area-context@8.0.9000000001",
@@ -42929,7 +42739,6 @@
     {
       "ref": "calm-frames-app@0.1.0|@amazon-devices/react-native-worklets@1.0.1",
       "dependsOn": [
-        "calm-frames-app@0.1.0|@amazon-devices/react-native-worklets@1.0.1|semver@7.7.2",
         "calm-frames-app@0.1.0|@babel/core@7.29.7",
         "calm-frames-app@0.1.0|@babel/plugin-transform-arrow-functions@7.29.7",
         "calm-frames-app@0.1.0|@babel/plugin-transform-class-properties@7.29.7",
@@ -42942,11 +42751,9 @@
         "calm-frames-app@0.1.0|@babel/preset-typescript@7.29.7",
         "calm-frames-app@0.1.0|convert-source-map@2.0.0",
         "calm-frames-app@0.1.0|react-native@0.83.0",
-        "calm-frames-app@0.1.0|react@19.2.0"
+        "calm-frames-app@0.1.0|react@19.2.0",
+        "calm-frames-app@0.1.0|semver@7.8.6"
       ]
-    },
-    {
-      "ref": "calm-frames-app@0.1.0|@amazon-devices/react-native-worklets@1.0.1|semver@7.7.2"
     },
     {
       "ref": "calm-frames-app@0.1.0|@amazon-devices/react-navigation__core@8.0.9000000001",
@@ -43860,6 +43667,13 @@
       ]
     },
     {
+      "ref": "calm-frames-app@0.1.0|@calm-frames/domutils-for-css-select@0.1.0",
+      "dependsOn": [
+        "calm-frames-app@0.1.0|domhandler@5.0.3",
+        "calm-frames-app@0.1.0|domutils@4.1.2"
+      ]
+    },
+    {
       "ref": "calm-frames-app@0.1.0|@calm-frames/image-size-legacy@0.1.0",
       "dependsOn": [
         "calm-frames-app@0.1.0|image-size@2.0.4"
@@ -44119,7 +43933,7 @@
         "calm-frames-app@0.1.0|@babel/parser@7.29.8",
         "calm-frames-app@0.1.0|@istanbuljs/schema@0.1.6",
         "calm-frames-app@0.1.0|istanbul-lib-coverage@3.2.2",
-        "calm-frames-app@0.1.0|semver@7.7.1"
+        "calm-frames-app@0.1.0|semver@7.8.6"
       ]
     },
     {
@@ -44231,7 +44045,6 @@
       "ref": "calm-frames-app@0.1.0|@microsoft/api-extractor@7.47.0",
       "dependsOn": [
         "calm-frames-app@0.1.0|@microsoft/api-extractor-model@7.29.2",
-        "calm-frames-app@0.1.0|@microsoft/api-extractor@7.47.0|semver@7.5.4",
         "calm-frames-app@0.1.0|@microsoft/api-extractor@7.47.0|typescript@5.4.2",
         "calm-frames-app@0.1.0|@microsoft/tsdoc-config@0.17.1",
         "calm-frames-app@0.1.0|@microsoft/tsdoc@0.15.1",
@@ -44242,26 +44055,12 @@
         "calm-frames-app@0.1.0|lodash@4.18.1",
         "calm-frames-app@0.1.0|minimatch@3.1.5",
         "calm-frames-app@0.1.0|resolve@1.22.12",
+        "calm-frames-app@0.1.0|semver@7.8.6",
         "calm-frames-app@0.1.0|source-map@0.6.1"
       ]
     },
     {
-      "ref": "calm-frames-app@0.1.0|@microsoft/api-extractor@7.47.0|lru-cache@6.0.0",
-      "dependsOn": [
-        "calm-frames-app@0.1.0|@microsoft/api-extractor@7.47.0|yallist@4.0.0"
-      ]
-    },
-    {
-      "ref": "calm-frames-app@0.1.0|@microsoft/api-extractor@7.47.0|semver@7.5.4",
-      "dependsOn": [
-        "calm-frames-app@0.1.0|@microsoft/api-extractor@7.47.0|lru-cache@6.0.0"
-      ]
-    },
-    {
       "ref": "calm-frames-app@0.1.0|@microsoft/api-extractor@7.47.0|typescript@5.4.2"
-    },
-    {
-      "ref": "calm-frames-app@0.1.0|@microsoft/api-extractor@7.47.0|yallist@4.0.0"
     },
     {
       "ref": "calm-frames-app@0.1.0|@microsoft/tsdoc-config@0.17.1",
@@ -44354,7 +44153,7 @@
         "calm-frames-app@0.1.0|execa@5.1.1",
         "calm-frames-app@0.1.0|node-stream-zip@1.16.0",
         "calm-frames-app@0.1.0|picocolors@1.1.1",
-        "calm-frames-app@0.1.0|semver@7.7.1",
+        "calm-frames-app@0.1.0|semver@7.8.6",
         "calm-frames-app@0.1.0|wcwidth@1.0.1",
         "calm-frames-app@0.1.0|yaml@2.9.1"
       ]
@@ -44452,7 +44251,7 @@
         "calm-frames-app@0.1.0|mime@2.6.0",
         "calm-frames-app@0.1.0|picocolors@1.1.1",
         "calm-frames-app@0.1.0|prompts@2.4.2",
-        "calm-frames-app@0.1.0|semver@7.7.1"
+        "calm-frames-app@0.1.0|semver@7.8.6"
       ]
     },
     {
@@ -44512,7 +44311,7 @@
         "calm-frames-app@0.1.0|graceful-fs@4.2.11",
         "calm-frames-app@0.1.0|picocolors@1.1.1",
         "calm-frames-app@0.1.0|prompts@2.4.2",
-        "calm-frames-app@0.1.0|semver@7.7.1"
+        "calm-frames-app@0.1.0|semver@7.8.6"
       ]
     },
     {
@@ -44607,7 +44406,7 @@
         "calm-frames-app@0.1.0|metro-config@0.83.8",
         "calm-frames-app@0.1.0|metro-core@0.83.8",
         "calm-frames-app@0.1.0|metro@0.83.8",
-        "calm-frames-app@0.1.0|semver@7.7.1"
+        "calm-frames-app@0.1.0|semver@7.8.6"
       ]
     },
     {
@@ -44795,14 +44594,14 @@
       "ref": "calm-frames-app@0.1.0|@rushstack/node-core-library@5.4.1",
       "dependsOn": [
         "calm-frames-app@0.1.0|@rushstack/node-core-library@5.4.1|fs-extra@7.0.1",
-        "calm-frames-app@0.1.0|@rushstack/node-core-library@5.4.1|semver@7.5.4",
         "calm-frames-app@0.1.0|@types/node@26.6.1",
         "calm-frames-app@0.1.0|ajv-draft-04@1.0.0",
         "calm-frames-app@0.1.0|ajv-formats@3.0.1",
         "calm-frames-app@0.1.0|ajv@8.18.0",
         "calm-frames-app@0.1.0|import-lazy@4.0.0",
         "calm-frames-app@0.1.0|jju@1.4.0",
-        "calm-frames-app@0.1.0|resolve@1.22.12"
+        "calm-frames-app@0.1.0|resolve@1.22.12",
+        "calm-frames-app@0.1.0|semver@7.8.6"
       ]
     },
     {
@@ -44812,21 +44611,6 @@
         "calm-frames-app@0.1.0|jsonfile@4.0.0",
         "calm-frames-app@0.1.0|universalify@0.1.2"
       ]
-    },
-    {
-      "ref": "calm-frames-app@0.1.0|@rushstack/node-core-library@5.4.1|lru-cache@6.0.0",
-      "dependsOn": [
-        "calm-frames-app@0.1.0|@rushstack/node-core-library@5.4.1|yallist@4.0.0"
-      ]
-    },
-    {
-      "ref": "calm-frames-app@0.1.0|@rushstack/node-core-library@5.4.1|semver@7.5.4",
-      "dependsOn": [
-        "calm-frames-app@0.1.0|@rushstack/node-core-library@5.4.1|lru-cache@6.0.0"
-      ]
-    },
-    {
-      "ref": "calm-frames-app@0.1.0|@rushstack/node-core-library@5.4.1|yallist@4.0.0"
     },
     {
       "ref": "calm-frames-app@0.1.0|@rushstack/rig-package@0.5.2",
@@ -45125,7 +44909,7 @@
         "calm-frames-app@0.1.0|graphemer@1.4.0",
         "calm-frames-app@0.1.0|ignore@5.3.2",
         "calm-frames-app@0.1.0|natural-compare@1.4.0",
-        "calm-frames-app@0.1.0|semver@7.7.1",
+        "calm-frames-app@0.1.0|semver@7.8.6",
         "calm-frames-app@0.1.0|ts-api-utils@1.4.3"
       ]
     },
@@ -45204,7 +44988,7 @@
         "calm-frames-app@0.1.0|debug@4.4.3",
         "calm-frames-app@0.1.0|globby@11.1.0",
         "calm-frames-app@0.1.0|is-glob@4.0.3",
-        "calm-frames-app@0.1.0|semver@7.7.1",
+        "calm-frames-app@0.1.0|semver@7.8.6",
         "calm-frames-app@0.1.0|ts-api-utils@1.4.3"
       ]
     },
@@ -45219,9 +45003,9 @@
         "calm-frames-app@0.1.0|@typescript-eslint/types@8.77.0",
         "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|@typescript-eslint/visitor-keys@8.77.0",
         "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|minimatch@11.0.28",
-        "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|semver@7.8.6",
         "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|ts-api-utils@2.5.0",
         "calm-frames-app@0.1.0|debug@4.4.3",
+        "calm-frames-app@0.1.0|semver@7.8.6",
         "calm-frames-app@0.1.0|tinyglobby@0.2.17",
         "calm-frames-app@0.1.0|typescript@5.8.3"
       ]
@@ -45253,9 +45037,6 @@
       ]
     },
     {
-      "ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|semver@7.8.6"
-    },
-    {
       "ref": "calm-frames-app@0.1.0|@typescript-eslint/typescript-estree@8.77.0|ts-api-utils@2.5.0",
       "dependsOn": [
         "calm-frames-app@0.1.0|typescript@5.8.3"
@@ -45271,7 +45052,7 @@
         "calm-frames-app@0.1.0|@typescript-eslint/utils@6.10.0|@typescript-eslint/types@6.10.0",
         "calm-frames-app@0.1.0|@typescript-eslint/utils@6.10.0|@typescript-eslint/typescript-estree@6.10.0",
         "calm-frames-app@0.1.0|eslint@8.57.1",
-        "calm-frames-app@0.1.0|semver@7.7.1"
+        "calm-frames-app@0.1.0|semver@7.8.6"
       ]
     },
     {
@@ -45285,7 +45066,7 @@
         "calm-frames-app@0.1.0|debug@4.4.3",
         "calm-frames-app@0.1.0|globby@11.1.0",
         "calm-frames-app@0.1.0|is-glob@4.0.3",
-        "calm-frames-app@0.1.0|semver@7.7.1",
+        "calm-frames-app@0.1.0|semver@7.8.6",
         "calm-frames-app@0.1.0|ts-api-utils@1.4.3"
       ]
     },
@@ -45976,10 +45757,10 @@
     {
       "ref": "calm-frames-app@0.1.0|css-select@5.2.2",
       "dependsOn": [
+        "calm-frames-app@0.1.0|@calm-frames/domutils-for-css-select@0.1.0",
         "calm-frames-app@0.1.0|boolbase@1.0.0",
-        "calm-frames-app@0.1.0|css-what@6.2.2",
+        "calm-frames-app@0.1.0|css-what@8.1.0",
         "calm-frames-app@0.1.0|domhandler@5.0.3",
-        "calm-frames-app@0.1.0|domutils@3.2.2",
         "calm-frames-app@0.1.0|nth-check@2.1.1"
       ]
     },
@@ -45991,7 +45772,7 @@
       ]
     },
     {
-      "ref": "calm-frames-app@0.1.0|css-what@6.2.2"
+      "ref": "calm-frames-app@0.1.0|css-what@8.1.0"
     },
     {
       "ref": "calm-frames-app@0.1.0|csstype@3.2.3"
@@ -46094,11 +45875,20 @@
       ]
     },
     {
-      "ref": "calm-frames-app@0.1.0|dom-serializer@2.0.0",
+      "ref": "calm-frames-app@0.1.0|dom-serializer@3.2.0",
       "dependsOn": [
-        "calm-frames-app@0.1.0|domelementtype@2.3.0",
-        "calm-frames-app@0.1.0|domhandler@5.0.3",
-        "calm-frames-app@0.1.0|entities@4.5.0"
+        "calm-frames-app@0.1.0|dom-serializer@3.2.0|domelementtype@3.0.0",
+        "calm-frames-app@0.1.0|dom-serializer@3.2.0|domhandler@6.0.1",
+        "calm-frames-app@0.1.0|entities@9.0.0"
+      ]
+    },
+    {
+      "ref": "calm-frames-app@0.1.0|dom-serializer@3.2.0|domelementtype@3.0.0"
+    },
+    {
+      "ref": "calm-frames-app@0.1.0|dom-serializer@3.2.0|domhandler@6.0.1",
+      "dependsOn": [
+        "calm-frames-app@0.1.0|dom-serializer@3.2.0|domelementtype@3.0.0"
       ]
     },
     {
@@ -46111,11 +45901,20 @@
       ]
     },
     {
-      "ref": "calm-frames-app@0.1.0|domutils@3.2.2",
+      "ref": "calm-frames-app@0.1.0|domutils@4.1.2",
       "dependsOn": [
-        "calm-frames-app@0.1.0|dom-serializer@2.0.0",
-        "calm-frames-app@0.1.0|domelementtype@2.3.0",
-        "calm-frames-app@0.1.0|domhandler@5.0.3"
+        "calm-frames-app@0.1.0|dom-serializer@3.2.0",
+        "calm-frames-app@0.1.0|domutils@4.1.2|domelementtype@3.0.0",
+        "calm-frames-app@0.1.0|domutils@4.1.2|domhandler@6.0.1"
+      ]
+    },
+    {
+      "ref": "calm-frames-app@0.1.0|domutils@4.1.2|domelementtype@3.0.0"
+    },
+    {
+      "ref": "calm-frames-app@0.1.0|domutils@4.1.2|domhandler@6.0.1",
+      "dependsOn": [
+        "calm-frames-app@0.1.0|domutils@4.1.2|domelementtype@3.0.0"
       ]
     },
     {
@@ -46145,7 +45944,7 @@
       "ref": "calm-frames-app@0.1.0|encodeurl@1.0.2"
     },
     {
-      "ref": "calm-frames-app@0.1.0|entities@4.5.0"
+      "ref": "calm-frames-app@0.1.0|entities@9.0.0"
     },
     {
       "ref": "calm-frames-app@0.1.0|env-paths@2.2.1"
@@ -47686,7 +47485,7 @@
         "calm-frames-app@0.1.0|jest-util@29.7.0",
         "calm-frames-app@0.1.0|natural-compare@1.4.0",
         "calm-frames-app@0.1.0|pretty-format@29.7.0",
-        "calm-frames-app@0.1.0|semver@7.7.1"
+        "calm-frames-app@0.1.0|semver@7.8.6"
       ]
     },
     {
@@ -48068,7 +47867,7 @@
     {
       "ref": "calm-frames-app@0.1.0|make-dir@4.0.0",
       "dependsOn": [
-        "calm-frames-app@0.1.0|semver@7.7.1"
+        "calm-frames-app@0.1.0|semver@7.8.6"
       ]
     },
     {
@@ -48488,7 +48287,7 @@
       "dependsOn": [
         "calm-frames-app@0.1.0|growly@1.3.0",
         "calm-frames-app@0.1.0|is-wsl@2.2.0",
-        "calm-frames-app@0.1.0|semver@7.7.1",
+        "calm-frames-app@0.1.0|semver@7.8.6",
         "calm-frames-app@0.1.0|shellwords@0.1.1",
         "calm-frames-app@0.1.0|uuid@11.1.1",
         "calm-frames-app@0.1.0|which@2.0.2"
@@ -49071,7 +48870,7 @@
         "calm-frames-app@0.1.0|react@19.2.0",
         "calm-frames-app@0.1.0|regenerator-runtime@0.13.11",
         "calm-frames-app@0.1.0|scheduler@0.27.0",
-        "calm-frames-app@0.1.0|semver@7.7.1",
+        "calm-frames-app@0.1.0|semver@7.8.6",
         "calm-frames-app@0.1.0|stacktrace-parser@0.1.11",
         "calm-frames-app@0.1.0|whatwg-fetch@3.6.20",
         "calm-frames-app@0.1.0|ws@7.5.16",
@@ -49330,7 +49129,7 @@
       "ref": "calm-frames-app@0.1.0|scheduler@0.27.0"
     },
     {
-      "ref": "calm-frames-app@0.1.0|semver@7.7.1"
+      "ref": "calm-frames-app@0.1.0|semver@7.8.6"
     },
     {
       "ref": "calm-frames-app@0.1.0|send@0.19.2",
@@ -49826,14 +49625,11 @@
         "calm-frames-app@0.1.0|json5@2.2.3",
         "calm-frames-app@0.1.0|lodash.memoize@4.1.2",
         "calm-frames-app@0.1.0|make-error@1.3.6",
-        "calm-frames-app@0.1.0|ts-jest@29.4.12|semver@7.8.6",
+        "calm-frames-app@0.1.0|semver@7.8.6",
         "calm-frames-app@0.1.0|ts-jest@29.4.12|type-fest@4.41.0",
         "calm-frames-app@0.1.0|typescript@5.8.3",
         "calm-frames-app@0.1.0|yargs-parser@21.1.1"
       ]
-    },
-    {
-      "ref": "calm-frames-app@0.1.0|ts-jest@29.4.12|semver@7.8.6"
     },
     {
       "ref": "calm-frames-app@0.1.0|ts-jest@29.4.12|type-fest@4.41.0"
