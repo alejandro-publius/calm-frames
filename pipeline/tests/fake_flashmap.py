@@ -229,7 +229,7 @@ def cmd_analyze(args: argparse.Namespace) -> int:
         "picture": _picture_block(str(video), args.picture_from),
         "color": {"matrix": "bt709", "range": "limited"},
         "profile": {
-            "name": _plan().get("force_profile") or args.profile,
+            "name": _plan().get("force_profile", args.profile),
             "room": (
                 {"tv_diagonal_in": args.diag, "seat_distance_in": args.distance_ft}
                 if args.diag or args.distance_ft
